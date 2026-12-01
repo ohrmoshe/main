@@ -1,10 +1,12 @@
 "use client"
 
 import { useState } from "react"
-import { X } from "lucide-react"
+import { X, ExternalLink } from "lucide-react"
 import { PledgerModal } from "./pledger-modal"
 import { DonorsFundModal } from "./donors-fund-modal"
 import type { DonorsFundPlan } from "@/app/actions/donors-fund"
+
+const OJC_FUND_URL = "https://secure.ojccardpaymentsite.org/MQAAADYAAAA0AAAAMAAAADYAAAA="
 
 interface ConsentModalProps {
   isOpen: boolean
@@ -148,6 +150,22 @@ export function ConsentModal({ isOpen, onClose, onSubmit, planDetails, donorsFun
             />
           </>
         )}
+
+        <a
+          href={OJC_FUND_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-disabled={loading}
+          className={`${donorsFundPlan ? "mt-3 " : ""}flex w-full items-center justify-center gap-2 py-4 bg-transparent border border-teal/30 text-teal text-[0.65rem] tracking-[0.3em] uppercase transition-all hover:border-gold hover:text-gold ${loading ? "pointer-events-none opacity-50" : ""}`}
+        >
+          Give with OJC Fund
+          <ExternalLink className="w-3 h-3" aria-hidden="true" />
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
+        <p className="text-[0.6rem] text-teal/50 text-center mt-2 leading-relaxed">
+          Enter ${planDetails.fullMonthlyPrice ?? planDetails.price}
+          {planDetails.isOneTime ? "" : " monthly"} on the secure OJC Fund page.
+        </p>
 
         <p className="text-[0.6rem] text-teal/40 text-center mt-4 leading-relaxed">
           You can unsubscribe from communications at any time. View our{" "}
