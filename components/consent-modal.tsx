@@ -4,6 +4,7 @@ import { useState } from "react"
 import { X, ExternalLink } from "lucide-react"
 import { PledgerModal } from "./pledger-modal"
 import { DonorsFundModal } from "./donors-fund-modal"
+import { SolaCardModal, solaCardsEnabled } from "./sola-card-modal"
 import type { DonorsFundPlan } from "@/app/actions/donors-fund"
 
 const OJC_FUND_URL = "https://secure.ojccardpaymentsite.org/MQAAADYAAAA0AAAAMAAAADYAAAA="
@@ -32,6 +33,7 @@ export function ConsentModal({ isOpen, onClose, onSubmit, planDetails, donorsFun
   const [smsConsent, setSmsConsent] = useState(false)
   const [loading, setLoading] = useState(false)
   const [showPledger, setShowPledger] = useState(false)
+  const [showSola, setShowSola] = useState(false)
 
   if (!isOpen) return null
 
@@ -148,9 +150,32 @@ export function ConsentModal({ isOpen, onClose, onSubmit, planDetails, donorsFun
               monthlyAmount={planDetails.fullMonthlyPrice ?? planDetails.price}
               consent={{ email: emailConsent, sms: smsConsent }}
             />
+
+            {solaCardsEnabled && (
+              <>
+                <button
+                  onClick={() => setShowSola(true)}
+                  disabled={loading}
+                  className="mt-3 w-full py-4 bg-transparent border border-teal/30 text-teal text-[0.65rem] tracking-[0.3em] uppercase transition-all hover:border-gold hover:text-gold disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Give with OJC or Pledger Card
+                </button>
+
+                <SolaCardModal
+                  isOpen={showSola}
+                  onClose={() => setShowSola(false)}
+                  plan={donorsFundPlan}
+                  entries={planDetails.entries}
+                  monthlyAmount={planDetails.fullMonthlyPrice ?? planDetails.price}
+                  consent={{ email: emailConsent, sms: smsConsent }}
+                />
+              </>
+            )}
           </>
         )}
 
+        {!(donorsFundPlan && solaCardsEnabled) && (
+        <>
         <a
           href={OJC_FUND_URL}
           target="_blank"
@@ -166,6 +191,8 @@ export function ConsentModal({ isOpen, onClose, onSubmit, planDetails, donorsFun
           Enter ${planDetails.fullMonthlyPrice ?? planDetails.price}
           {planDetails.isOneTime ? "" : " monthly"} on the secure OJC Fund page.
         </p>
+        </>
+        )}
 
         <p className="text-[0.6rem] text-teal/40 text-center mt-4 leading-relaxed">
           You can unsubscribe from communications at any time. View our{" "}
