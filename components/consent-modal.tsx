@@ -4,9 +4,9 @@ import { useState } from "react"
 import { X, ExternalLink } from "lucide-react"
 import { PledgerModal } from "./pledger-modal"
 import { DonorsFundModal } from "./donors-fund-modal"
+import { OjcModal } from "./ojc-modal"
 import type { DonorsFundPlan } from "@/app/actions/donors-fund"
-
-const OJC_FUND_URL = "https://secure.ojccardpaymentsite.org/MQAAADYAAAA0AAAAMAAAADYAAAA="
+import { OJC_FUND_URL } from "@/lib/ojc-config"
 
 interface ConsentModalProps {
   isOpen: boolean
@@ -32,6 +32,7 @@ export function ConsentModal({ isOpen, onClose, onSubmit, planDetails, donorsFun
   const [smsConsent, setSmsConsent] = useState(false)
   const [loading, setLoading] = useState(false)
   const [showPledger, setShowPledger] = useState(false)
+  const [showOjc, setShowOjc] = useState(false)
 
   if (!isOpen) return null
 
@@ -148,24 +149,45 @@ export function ConsentModal({ isOpen, onClose, onSubmit, planDetails, donorsFun
               monthlyAmount={planDetails.fullMonthlyPrice ?? planDetails.price}
               consent={{ email: emailConsent, sms: smsConsent }}
             />
+
+            <button
+              onClick={() => setShowOjc(true)}
+              disabled={loading}
+              className="mt-3 w-full py-4 bg-transparent border border-teal/30 text-teal text-[0.65rem] tracking-[0.3em] uppercase transition-all hover:border-gold hover:text-gold disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Give with OJC Fund
+            </button>
+
+            <OjcModal
+              isOpen={showOjc}
+              onClose={() => setShowOjc(false)}
+              plan={donorsFundPlan}
+              entries={planDetails.entries}
+              monthlyAmount={planDetails.fullMonthlyPrice ?? planDetails.price}
+              consent={{ email: emailConsent, sms: smsConsent }}
+            />
           </>
         )}
 
-        <a
-          href={OJC_FUND_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-disabled={loading}
-          className={`${donorsFundPlan ? "mt-3 " : ""}flex w-full items-center justify-center gap-2 py-4 bg-transparent border border-teal/30 text-teal text-[0.65rem] tracking-[0.3em] uppercase transition-all hover:border-gold hover:text-gold ${loading ? "pointer-events-none opacity-50" : ""}`}
-        >
-          Give with OJC Fund
-          <ExternalLink className="w-3 h-3" aria-hidden="true" />
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
-        <p className="text-[0.6rem] text-teal/50 text-center mt-2 leading-relaxed">
-          Enter ${planDetails.fullMonthlyPrice ?? planDetails.price}
-          {planDetails.isOneTime ? "" : " monthly"} on the secure OJC Fund page.
-        </p>
+        {!donorsFundPlan && (
+          <>
+            <a
+              href={OJC_FUND_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-disabled={loading}
+              className={`flex w-full items-center justify-center gap-2 py-4 bg-transparent border border-teal/30 text-teal text-[0.65rem] tracking-[0.3em] uppercase transition-all hover:border-gold hover:text-gold ${loading ? "pointer-events-none opacity-50" : ""}`}
+            >
+              Give with OJC Fund
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+            <p className="text-[0.6rem] text-teal/50 text-center mt-2 leading-relaxed">
+              Enter ${planDetails.fullMonthlyPrice ?? planDetails.price}
+              {planDetails.isOneTime ? "" : " monthly"} on the secure OJC Fund page.
+            </p>
+          </>
+        )}
 
         <p className="text-[0.6rem] text-teal/40 text-center mt-4 leading-relaxed">
           You can unsubscribe from communications at any time. View our{" "}
