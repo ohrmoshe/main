@@ -5,9 +5,9 @@ import { OJC_SPLIT_MONTHS } from "@/lib/ojc-config"
 const BASE_URL = "https://api.ojcfund.org:3391/api"
 
 function getConfig() {
-  const username = process.env.OJC_API_USERNAME
-  const password = process.env.OJC_API_PASSWORD
-  const orgId = process.env.OJC_API_KEY
+  const username = process.env.OJC_API_USERNAME?.trim()
+  const password = process.env.OJC_API_PASSWORD?.trim()
+  const orgId = process.env.OJC_API_KEY?.trim()
   if (!username || !password || !orgId) return null
   return {
     authorization: `Basic ${Buffer.from(`${username}:${password}`).toString("base64")}`,
