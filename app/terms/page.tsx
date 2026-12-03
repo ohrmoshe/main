@@ -42,6 +42,10 @@ export default function TermsPage() {
               are not eligible to win a prize, but may submit a free entry under Section 4(b) on the same terms as any
               other entrant. The Sweepstakes is void where prohibited or restricted by law.
             </p>
+            <p className="mt-4">
+              These eligibility limits apply only to the Sweepstakes. The Sponsor accepts donations from anyone, in any
+              state or country, and a donor&apos;s location never prevents or limits a donation.
+            </p>
           </section>
 
           <section>

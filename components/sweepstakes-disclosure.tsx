@@ -35,7 +35,8 @@ export function SweepstakesDisclosure({
         </Link>
       </p>
       <p>
-        Open to legal U.S. residents 18 and older. Residents of New York and Florida are not eligible. For tax
+        Donations are welcome from everyone, everywhere. The prize drawing is open to legal U.S. residents 18 and
+        older, excluding residents of New York and Florida. For tax
         treatment of donations, see{" "}
         <Link href={TAX_RULES_HREF} className={`underline underline-offset-2 ${styles.link}`}>
           Official Rules, Section 11
