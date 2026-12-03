@@ -85,7 +85,7 @@ export function getWinbackTiers(): WinbackTier[] {
 // payments that were already made still count toward their drawing.
 export const ONE_TIME_ENTRY_ENABLED: boolean = false
 export const ONE_TIME_ENTRY_CLOSED_MESSAGE =
-  "One-time entries are closed. This drawing is open to monthly members only."
+  "One-time donation entries are closed. You can still enter with a monthly plan, or free by mail (see Official Rules)."
 
 // One-time single ticket price: $42
 export const ONE_TIME_PRICE_CENTS = 4200

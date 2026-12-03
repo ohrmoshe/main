@@ -2,6 +2,7 @@ import Link from "next/link"
 import { getOfferLinkStatus } from "@/app/actions/offer"
 import { getWinbackTiers } from "@/lib/products"
 import { OfferTiers } from "@/components/offer-tiers"
+import { SweepstakesDisclosure } from "@/components/sweepstakes-disclosure"
 
 export const dynamic = "force-dynamic"
 
@@ -46,7 +47,7 @@ export default async function OfferPage({ params }: { params: Promise<{ token: s
       <div className="w-full max-w-[1180px] mx-auto">
         <div className="text-center max-w-[760px] mx-auto mb-10">
           <div className="text-[0.76rem] font-extrabold tracking-[0.16em] uppercase text-gold mb-2.5">
-            Members-Only Win-Back Offer
+            Exclusive Win-Back Offer
           </div>
           <h1 className="font-heading text-[clamp(2.2rem,4vw,4rem)] font-light leading-none tracking-[-0.035em] mb-3.5 text-balance">
             Keep Your Subscription at an Exclusive Rate
@@ -61,8 +62,9 @@ export default async function OfferPage({ params }: { params: Promise<{ token: s
         <OfferTiers token={token} tiers={tiers} />
 
         <p className="text-center text-cream/70 mt-6 text-sm">
-          Cancel anytime · All donations are subject to partial tax deduction · Kollel Ohr Moshe is a 501(c)(3) organization
+          Cancel anytime · Kollel Ohr Moshe is a 501(c)(3) organization
         </p>
+        <SweepstakesDisclosure className="mt-3" />
       </div>
     </main>
   )
