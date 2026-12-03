@@ -49,7 +49,8 @@ export default function TermsPage() {
             <p>
               Each monthly drawing begins on the fifteenth day of the calendar month and ends at 07:59:59 p.m. Pacific
               Time on the fifteenth of the next calendar month (each, a &ldquo;Drawing Period&rdquo;). A new Drawing
-              Period, with a new prize, begins immediately after each drawing. The current Drawing Period is 08/15/2026.
+              Period, with a new prize, begins immediately after each drawing. The current Drawing Period begins at 08:00:00
+              p.m. Pacific Time on November 15, 2026 and ends at 07:59:59 p.m. Pacific Time on December 15, 2026.
             </p>
           </section>
 
@@ -64,7 +65,7 @@ export default function TermsPage() {
               the Sponsor in any of the amounts listed on the Sweepstakes website, and will receive the number of entries
               listed for that contribution amount.
             </p>
-            <p>
+            <p id="free-entry" className="scroll-mt-24">
               <span className="font-bold text-teal">
                 (b) Free Mail-In Entry (No Purchase or Donation Necessary).
               </span>{" "}
@@ -74,7 +75,8 @@ export default function TermsPage() {
               received during a Drawing Period will receive one (1) entry into that Drawing Period&apos;s drawing. There
               is no limit on the number of separate envelopes a single entrant may submit during a Drawing Period,
               provided each envelope is mailed and postmarked separately and contains only one entry card. Entries must be
-              postmarked during the applicable Drawing Period and received no later than the end of the Drawing Period.
+              postmarked during the applicable Drawing Period and received no later than zero (0) days after the end of
+              the Drawing Period (that is, by 07:59:59 p.m. Pacific Time on the last day of the Drawing Period).
               Mechanically reproduced, illegible, incomplete, or postage-due entries will be void.
             </p>
             <p>
@@ -100,9 +102,9 @@ export default function TermsPage() {
               One (1) winner will be selected in a random drawing from among all eligible entries received during the
               applicable Drawing Period, without regard to whether the entry was submitted under Section 4(a), 4(b), or
               4(c). The drawing will be conducted by the Sponsor, or an independent third party engaged by the Sponsor,
-              using a method designed to ensure each eligible entry has an equal chance of being selected, on or about
-              August 15th, 2026 following the end of each Drawing Period, and, when practicable, will be livestreamed on
-              Zoom.
+              using a method designed to ensure each eligible entry has an equal chance of being selected. The drawing for
+              the current Drawing Period will be held on December 15, 2026 at 08:00 p.m. Pacific Time and, when
+              practicable, will be livestreamed on Zoom.
             </p>
           </section>
 
@@ -117,9 +119,8 @@ export default function TermsPage() {
           <section>
             <h2 className="font-heading text-2xl text-teal mb-4">8. Prizes</h2>
             <p>
-              One (1) prize will be awarded per Drawing Period: Luxury watch, with an approximate retail value
-              (&ldquo;ARV&rdquo;) of $10,000 and up, as determined by the Sponsor in its sole discretion. Actual value may
-              vary based on market conditions at the time of the drawing. No cash or other substitution for the prize is
+              One (1) prize will be awarded per Drawing Period. The prize for the current Drawing Period is a Rolex
+              Sky-Dweller 42, Ref. 336934, with an approximate retail value (&ldquo;ARV&rdquo;) of $28,000. No cash or other substitution for the prize is
               permitted, except that the Sponsor may, in its sole discretion, substitute a prize of comparable or greater
               value if the advertised prize becomes unavailable. Only one (1) prize will be awarded per Drawing Period,
               and only one (1) prize will be awarded per person, household, or address across all Drawing Periods in any
@@ -153,12 +154,13 @@ export default function TermsPage() {
             </p>
           </section>
 
-          <section>
+          <section id="tax-deductibility" className="scroll-mt-24">
             <h2 className="font-heading text-2xl text-teal mb-4">11. Tax-Deductibility of Contributions</h2>
             <p>
               The Sponsor is a tax-exempt organization described in Section 501(c)(3) of the Internal Revenue Code.
-              Contributions made under Section 4(b), where no goods, services, or chance to win is purchased in exchange
-              for the contribution, may be tax-deductible to the extent permitted by law. Contributions made under Section
+              Entries made under Section 4(b) are free and involve no contribution. A contribution made to the Sponsor
+              separately from any entry, where no goods, services, or chance to win is received in exchange, may be
+              tax-deductible to the extent permitted by law. Contributions made under Section
               4(a) or 4(c) are made, at least in part, in exchange for one or more chances to win a prize, and the
               deductibility of such contributions for federal income tax purposes may be limited or unavailable. The
               Sponsor will provide a written disclosure statement under I.R.C. &sect; 6115 to any donor whose single

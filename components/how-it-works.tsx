@@ -1,3 +1,5 @@
+import { SweepstakesDisclosure } from "./sweepstakes-disclosure"
+
 export function HowItWorks() {
   return (
     <section className="py-10 md:py-14 px-5 lg:px-0 bg-cream" id="how">
@@ -15,12 +17,12 @@ export function HowItWorks() {
           <Step
             number="01"
             title="Make a Donation"
-            description="Choose a giving tier that feels right. Every donation is subject to partial tax deduction and goes directly toward supporting Torah learning in our community."
+            description="Choose a giving tier that feels right. Every donation goes directly toward supporting Torah learning in our community."
           />
           <Step
             number="02"
             title="You're Entered"
-            description="As a token of appreciation, you're entered into our monthly drawing. The more you give, the more entries you receive. Every donor is valued equally."
+            description="As a token of appreciation, you're entered into our monthly drawing. You can also enter free by mail, and every entry has the same chance of winning."
           />
           <Step
             number="03"
@@ -29,9 +31,7 @@ export function HowItWorks() {
           />
         </div>
 
-        <p className="text-center mt-5 text-muted-foreground text-sm">
-          *No donation is required to enter. See Terms &amp; Conditions.
-        </p>
+        <SweepstakesDisclosure tone="light" className="mt-5" />
       </div>
     </section>
   )

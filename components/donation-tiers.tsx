@@ -1,6 +1,8 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import Link from "next/link"
+import { SweepstakesDisclosure, TAX_RULES_HREF } from "./sweepstakes-disclosure"
 import { createCheckoutSession } from "@/app/actions/stripe"
 import { SUBSCRIPTION_TIERS, WHEEL_MAX, ONE_TIME_ENTRY_ENABLED } from "@/lib/products"
 import { isDealActive } from "@/lib/deal"
@@ -129,24 +131,16 @@ export function DonationTiers() {
             >
               <div className={withWheel ? "text-center md:text-left md:pt-5 lg:pt-7" : "text-center max-w-[740px] mx-auto"}>
                 <div className="text-[0.76rem] font-extrabold tracking-[0.16em] uppercase text-gold mb-2.5">
-                  {withWheel ? "Monthly Entry" : "Members-Only Drawing"}
+                  Monthly Entry
                 </div>
                 <h2 className="font-heading text-[clamp(2rem,3.5vw,3rem)] font-light leading-none tracking-[-0.035em] mb-3">
                   Monthly Donation Plans
                 </h2>
                 <p className="text-cream/75 text-[1.02rem] leading-relaxed text-pretty">
-                  {!withWheel && (
-                    <>
-                      <strong className="text-cream">
-                        This month&apos;s {PRIZE_VALUE_LABEL} {CURRENT_PRIZE.shortName} is reserved for monthly
-                        members
-                      </strong>{" "}
-                      — one-time entries are closed.{" "}
-                    </>
-                  )}
-                  Join our monthly giving program and automatically enter every drawing. The more you give, the more
-                  you save.
+                  Support Torah learning with a monthly gift and receive entries in every drawing for this
+                  month&apos;s {PRIZE_VALUE_LABEL} {CURRENT_PRIZE.shortName}.
                 </p>
+                <SweepstakesDisclosure align={withWheel ? "left" : "center"} className="mt-3" />
               </div>
 
               <div className={`grid grid-cols-1 sm:grid-cols-2 auto-rows-fr gap-4 ${withWheel ? "" : "lg:grid-cols-4"}`}>
@@ -175,7 +169,10 @@ export function DonationTiers() {
               <MonthlyCustomAmount />
 
               <p className="text-center text-cream/70 mt-6 text-sm">
-                Cancel anytime · All donations are subject to partial tax deduction · Kollel Ohr Moshe is a 501(c)(3) organization
+                Cancel anytime · Kollel Ohr Moshe is a 501(c)(3) organization · For tax treatment of donations, see{" "}
+                <Link href={TAX_RULES_HREF} className="text-gold2 underline underline-offset-2 hover:text-gold">
+                  Official Rules, Section 11
+                </Link>
               </p>
             </div>
 
