@@ -7,7 +7,6 @@ import { DonorsFundModal } from "./donors-fund-modal"
 import { OjcModal } from "./ojc-modal"
 import type { DonorsFundPlan } from "@/app/actions/donors-fund"
 import { OJC_FUND_URL } from "@/lib/ojc-config"
-import { SweepstakesDisclosure } from "./sweepstakes-disclosure"
 
 interface ConsentModalProps {
   isOpen: boolean
@@ -70,8 +69,6 @@ export function ConsentModal({ isOpen, onClose, onSubmit, planDetails, donorsFun
             ${planDetails.price}{planDetails.isOneTime ? "" : "/month"}
           </div>
         </div>
-
-        <SweepstakesDisclosure tone="light" className="mb-6 text-xs" />
 
         <div className="border-t border-teal/10 pt-6">
           <p className="text-sm text-teal/70 mb-4">

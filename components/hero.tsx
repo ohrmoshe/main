@@ -5,7 +5,7 @@ import { getEntryStats } from "@/app/actions/stats"
 import { ONE_TIME_ENTRY_ENABLED } from "@/lib/products"
 import { CURRENT_PRIZE, PRIZE_INCREASE_LABEL, PRIZE_VALUE_LABEL } from "@/lib/prize"
 import { CountdownClock } from "./countdown-clock"
-import { FREE_ENTRY_HREF, SweepstakesDisclosure } from "./sweepstakes-disclosure"
+import { FREE_ENTRY_HREF } from "./sweepstakes-disclosure"
 
 export async function Hero() {
   const { dateLabel, timeLabel, targetTime } = getDrawingInfo()
@@ -95,8 +95,7 @@ export async function Hero() {
             )}
           </div>
 
-          <SweepstakesDisclosure align="left" className="mt-4 max-w-[560px] text-xs" />
-          <p className="text-cream/60 text-xs mt-2 leading-relaxed">
+          <p className="text-cream/60 text-xs mt-4 leading-relaxed">
             Donations go to{" "}
             <Link
               href="https://kollelohrmoshe.org"
