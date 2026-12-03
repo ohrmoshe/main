@@ -1,4 +1,3 @@
-import { SweepstakesDisclosure } from "./sweepstakes-disclosure"
 
 export function HowItWorks() {
   return (
@@ -30,8 +29,6 @@ export function HowItWorks() {
             description="Winners are drawn live on Zoom using WheelOfNames.com. You'll be notified by email — and celebrated by the entire community."
           />
         </div>
-
-        <SweepstakesDisclosure tone="light" className="mt-5" />
       </div>
     </section>
   )

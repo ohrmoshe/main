@@ -2,7 +2,6 @@ import Link from "next/link"
 import { getOfferLinkStatus } from "@/app/actions/offer"
 import { getWinbackTiers } from "@/lib/products"
 import { OfferTiers } from "@/components/offer-tiers"
-import { SweepstakesDisclosure } from "@/components/sweepstakes-disclosure"
 
 export const dynamic = "force-dynamic"
 
@@ -64,7 +63,6 @@ export default async function OfferPage({ params }: { params: Promise<{ token: s
         <p className="text-center text-cream/70 mt-6 text-sm">
           Cancel anytime · Kollel Ohr Moshe is a 501(c)(3) organization
         </p>
-        <SweepstakesDisclosure className="mt-3" />
       </div>
     </main>
   )

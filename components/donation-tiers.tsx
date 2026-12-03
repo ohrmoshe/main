@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import { SweepstakesDisclosure, TAX_RULES_HREF } from "./sweepstakes-disclosure"
+import { SweepstakesDisclosure } from "./sweepstakes-disclosure"
 import { createCheckoutSession } from "@/app/actions/stripe"
 import { SUBSCRIPTION_TIERS, WHEEL_MAX, ONE_TIME_ENTRY_ENABLED } from "@/lib/products"
 import { isDealActive } from "@/lib/deal"
@@ -140,7 +140,6 @@ export function DonationTiers() {
                   Support Torah learning with a monthly gift and receive entries in every drawing for this
                   month&apos;s {PRIZE_VALUE_LABEL} {CURRENT_PRIZE.shortName}.
                 </p>
-                <SweepstakesDisclosure align={withWheel ? "left" : "center"} className="mt-3" />
               </div>
 
               <div className={`grid grid-cols-1 sm:grid-cols-2 auto-rows-fr gap-4 ${withWheel ? "" : "lg:grid-cols-4"}`}>
@@ -159,6 +158,7 @@ export function DonationTiers() {
                   />
                 ))}
               </div>
+              <SweepstakesDisclosure align={withWheel ? "left" : "center"} className="mt-5" />
             </div>
 
             <div
@@ -169,10 +169,7 @@ export function DonationTiers() {
               <MonthlyCustomAmount />
 
               <p className="text-center text-cream/70 mt-6 text-sm">
-                Cancel anytime · Kollel Ohr Moshe is a 501(c)(3) organization · For tax treatment of donations, see{" "}
-                <Link href={TAX_RULES_HREF} className="text-gold2 underline underline-offset-2 hover:text-gold">
-                  Official Rules, Section 11
-                </Link>
+                Cancel anytime · Kollel Ohr Moshe is a 501(c)(3) organization
               </p>
             </div>
 
