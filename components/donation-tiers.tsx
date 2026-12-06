@@ -158,7 +158,6 @@ export function DonationTiers() {
                   />
                 ))}
               </div>
-              <SweepstakesDisclosure align={withWheel ? "left" : "center"} className="mt-5" />
             </div>
 
             <div
@@ -167,6 +166,7 @@ export function DonationTiers() {
               }`}
             >
               <MonthlyCustomAmount />
+              <SweepstakesDisclosure className="mt-5" />
 
               <p className="text-center text-cream/70 mt-6 text-sm">
                 Cancel anytime · Kollel Ohr Moshe is a 501(c)(3) organization
