@@ -13,45 +13,41 @@ export interface SubscriptionTier {
 export const SUBSCRIPTION_TIERS: SubscriptionTier[] = [
   {
     id: "tier-1-entry",
-    label: "Double Chai",
+    label: "Supporter",
     entries: 1,
     priceInCents: 3600,
     pricePerEntry: 36,
-    description: "One entry every month into each drawing.",
+    description: "As a thank-you for your gift, one entry into each monthly drawing.",
   },
   {
     id: "tier-3-entries",
-    label: "Quad Chai",
+    label: "Partner",
     entries: 3,
     priceInCents: 7200,
     pricePerEntry: 24,
-    savings: "33%",
-    description: "Triple your chances at $24 per entry.",
+    description: "As a thank-you for your gift, three entries into each monthly drawing.",
     featured: true,
   },
   {
     id: "tier-8-entries",
-    label: "Partner",
+    label: "Sponsor",
     entries: 8,
     priceInCents: 18000,
     pricePerEntry: 22.5,
-    savings: "38%",
-    description: "Eight monthly entries at $22.50 per entry.",
+    description: "As a thank-you for your gift, eight entries into each monthly drawing.",
   },
   {
     id: "tier-18-entries",
-    label: "Seder Sponsor",
+    label: "Benefactor",
     entries: 18,
     priceInCents: 36000,
     pricePerEntry: 20,
-    savings: "44%",
-    description: "Our best value — just $20 per entry.",
-    bestValue: true,
+    description: "As a thank-you for your gift, eighteen entries into each monthly drawing.",
   },
 ]
 
 // --- Win-back offer (special retention links for cancelled donors) ---
-// The base "Double Chai" tier drops from $36 to $26. Every other tier gets a
+// The base "Supporter" tier drops from $36 to $26. Every other tier gets a
 // flat 10% discount. Entry counts stay exactly the same as the normal tiers.
 export const WINBACK_BASE_PRICE_CENTS = 2600 // $36 -> $26
 export const WINBACK_OTHER_DISCOUNT = 0.1 // 10% off all other tiers

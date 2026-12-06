@@ -1,7 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
 import { getDrawingInfo } from "@/lib/drawing"
-import { getEntryStats } from "@/app/actions/stats"
 import { ONE_TIME_ENTRY_ENABLED } from "@/lib/products"
 import { CURRENT_PRIZE, PRIZE_INCREASE_LABEL, PRIZE_VALUE_LABEL } from "@/lib/prize"
 import { CountdownClock } from "./countdown-clock"
@@ -9,7 +8,6 @@ import { FREE_ENTRY_HREF } from "./sweepstakes-disclosure"
 
 export async function Hero() {
   const { dateLabel, timeLabel, targetTime } = getDrawingInfo()
-  const { monthlySubscribers } = await getEntryStats()
 
   return (
     <section
@@ -59,15 +57,6 @@ export async function Hero() {
 
         {/* Supporting copy + CTAs — above the watch card on mobile, under intro on desktop */}
         <div className="order-2 lg:order-none lg:col-start-1 lg:row-start-2">
-          {monthlySubscribers > 0 && (
-            <p className="text-cream/80 text-base md:text-xl mb-4">
-              <span className="font-bold text-gold2 text-2xl md:text-3xl">
-                {monthlySubscribers.toLocaleString()}
-              </span>{" "}
-              {monthlySubscribers === 1 ? "member has" : "members have"}{" "}
-              joined this month&apos;s sweepstakes
-            </p>
-          )}
           <div
             className={`grid gap-3 ${
               ONE_TIME_ENTRY_ENABLED ? "grid-cols-2 max-w-[520px]" : "grid-cols-1 max-w-[520px] sm:max-w-[320px]"
