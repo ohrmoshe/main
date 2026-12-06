@@ -1,14 +1,14 @@
 export function Winners() {
   const winners = [
-    // Per Official Rules Section 12: first name (or first initial) and state only.
+    // Per Official Rules Section 12: first name, last initial, and state only.
     // List only winners who signed the publicity release.
     { month: "November 2026", name: "Eliyahou", watch: "Rolex Datejust 41 · Blue dial", state: "California" },
-    { month: "October 2026", name: "Isaac", watch: "Rolex GMT-Master II · Batgirl", state: "New Jersey" },
-    { month: "September 2026", name: "Adam", watch: "Rolex Datejust 41 · Mint green dial", state: "California" },
-    { month: "August 2026", name: "Kai", watch: "Rolex GMT-Master II · Bruce Wayne", state: "California" },
-    { month: "July 2026", name: "Michael", watch: "Rolex GMT-Master II · Root Beer", state: "California" },
-    { month: "May 2026", name: "Freddy", watch: "Rolex GMT-Master II · Full Gold", state: "New Jersey" },
-    { month: "January 2026", name: "Yosef", watch: "Rolex Batman · GMT-Master II", state: "New Jersey" },
+    { month: "October 2026", name: "Isaac C.", watch: "Rolex GMT-Master II · Batgirl", state: "New Jersey" },
+    { month: "September 2026", name: "Adam G.", watch: "Rolex Datejust 41 · Mint green dial", state: "California" },
+    { month: "August 2026", name: "Kai A.", watch: "Rolex GMT-Master II · Bruce Wayne", state: "California" },
+    { month: "July 2026", name: "Michael D.", watch: "Rolex GMT-Master II · Root Beer", state: "California" },
+    { month: "May 2026", name: "Freddy S.", watch: "Rolex GMT-Master II · Full Gold", state: "New Jersey" },
+    { month: "January 2026", name: "Yosef J.", watch: "Rolex Batman · GMT-Master II", state: "New Jersey" },
   ]
 
   return (
