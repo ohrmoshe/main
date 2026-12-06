@@ -64,7 +64,7 @@ export async function Hero() {
               <span className="font-bold text-gold2 text-2xl md:text-3xl">
                 {monthlySubscribers.toLocaleString()}
               </span>{" "}
-              {monthlySubscribers === 1 ? "member has" : "members have"}{" "}
+              {monthlySubscribers === 1 ? "entrant has" : "entrants have"}{" "}
               joined this month&apos;s sweepstakes
             </p>
           )}

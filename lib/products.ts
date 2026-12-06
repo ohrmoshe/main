@@ -17,7 +17,7 @@ export const SUBSCRIPTION_TIERS: SubscriptionTier[] = [
     entries: 1,
     priceInCents: 3600,
     pricePerEntry: 36,
-    description: "One entry every month into each drawing.",
+    description: "As a thank-you for your gift, one entry into each monthly drawing.",
   },
   {
     id: "tier-3-entries",
@@ -25,8 +25,7 @@ export const SUBSCRIPTION_TIERS: SubscriptionTier[] = [
     entries: 3,
     priceInCents: 7200,
     pricePerEntry: 24,
-    savings: "33%",
-    description: "Triple your chances at $24 per entry.",
+    description: "As a thank-you for your gift, three entries into each monthly drawing.",
     featured: true,
   },
   {
@@ -35,8 +34,7 @@ export const SUBSCRIPTION_TIERS: SubscriptionTier[] = [
     entries: 8,
     priceInCents: 18000,
     pricePerEntry: 22.5,
-    savings: "38%",
-    description: "Eight monthly entries at $22.50 per entry.",
+    description: "As a thank-you for your gift, eight entries into each monthly drawing.",
   },
   {
     id: "tier-18-entries",
@@ -44,9 +42,7 @@ export const SUBSCRIPTION_TIERS: SubscriptionTier[] = [
     entries: 18,
     priceInCents: 36000,
     pricePerEntry: 20,
-    savings: "44%",
-    description: "Our best value — just $20 per entry.",
-    bestValue: true,
+    description: "As a thank-you for your gift, eighteen entries into each monthly drawing.",
   },
 ]
 

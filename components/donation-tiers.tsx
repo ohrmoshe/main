@@ -258,17 +258,15 @@ function Tier({
           featured ? "bg-cream/[0.14] border-gold" : "bg-cream/[0.08] border-cream/15"
         }`}
       >
-        {(featured || bestValue) && (
+        {featured && (
           <div className="absolute -top-3 left-5.5 bg-gold text-teal2 text-xs font-extrabold rounded-full px-2.5 py-1.5">
-            {featured ? "Most Popular" : "Best Value"}
+            Most Popular
           </div>
         )}
-        {dealActive ? (
+        {dealActive && (
           <div className="text-[0.78rem] font-extrabold uppercase tracking-wide bg-gold text-teal2 rounded-full px-2 py-0.5 self-start">
             50% Off 1st Month
           </div>
-        ) : (
-          savings && <div className="text-[0.78rem] font-extrabold text-gold2">Save {savings}</div>
         )}
         <div className="font-heading text-[1.35rem] text-gold2 leading-tight mt-1">{label}</div>
         <div className="text-base text-cream/75 mt-0.5">
@@ -292,7 +290,6 @@ function Tier({
             <small className="font-heading text-base">/month</small>
           </div>
         )}
-        <div className="text-cream/70 font-bold mb-3.5">${perEntry}/entry</div>
         <p className="text-cream/80 text-[0.94rem] mb-4">{description}</p>
         <button
           onClick={() => setShowConsentModal(true)}

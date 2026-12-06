@@ -35,7 +35,8 @@ export function SweepstakesDisclosure({
         </Link>
       </p>
       <p>
-        Donations are welcome from everyone, everywhere. The prize drawing is open to legal U.S. residents 18 and
+        Donations are welcome from everyone, everywhere. Donations from residents of New York and Florida are
+        welcome, but they do not come with entries into the Sweepstakes. The prize drawing is open to legal U.S. residents 18 and
         older, excluding residents of New York and Florida. For tax
         treatment of donations, see{" "}
         <Link href={TAX_RULES_HREF} className={`underline underline-offset-2 ${styles.link}`}>

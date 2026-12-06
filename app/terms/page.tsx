@@ -44,7 +44,8 @@ export default function TermsPage() {
             </p>
             <p className="mt-4">
               These eligibility limits apply only to the Sweepstakes. The Sponsor accepts donations from anyone, in any
-              state or country, and a donor&apos;s location never prevents or limits a donation.
+              state or country, and a donor&apos;s location never prevents or limits a donation. Donations from
+              residents of New York and Florida are welcome, but they do not come with entries into the Sweepstakes.
             </p>
           </section>
 
@@ -138,23 +139,39 @@ export default function TermsPage() {
             <h2 className="font-heading text-2xl text-teal mb-4">9. Winner Notification and Verification</h2>
             <p>
               The potential winner will be notified using the contact information provided at entry. The potential winner
-              will be required to complete and return an affidavit of eligibility, a liability release, and, where lawful,
-              a publicity release, within seven (7) days of notification. If a potential winner cannot be reached, fails
-              to return the required documents within the time allowed, or is found to be ineligible, the Sponsor may
-              disqualify that entrant and select an alternate winner from the remaining eligible entries for that Drawing
-              Period, at the Sponsor&apos;s discretion.
+              will be required to complete and return an affidavit of eligibility, a liability release, a completed IRS
+              Form W-9, and, where lawful, a publicity release, within seven (7) days of notification. If a potential
+              winner cannot be reached, fails to return the required documents within the time allowed, fails to satisfy
+              any required tax withholding or reporting requirements, refuses the prize, or is found to be ineligible, the
+              Sponsor may disqualify that entrant and select an alternate potential winner from the remaining eligible
+              entries for that Drawing Period.
             </p>
           </section>
 
           <section>
-            <h2 className="font-heading text-2xl text-teal mb-4">10. Tax Reporting</h2>
+            <h2 className="font-heading text-2xl text-teal mb-4">10. Tax Reporting and Withholding</h2>
             <p>
               Because the prize is awarded through a chance-based drawing, the Sponsor will report the prize to the
-              Internal Revenue Service on Form W-2G, not Form 1099, for any prize with a value of $600 or more, and will
-              request a completed Form W-9 from the winner before delivering the prize. If the fair market value of the
-              prize, less the amount (if any) the winner paid for the winning entry, exceeds $5,000, federal law may
-              require the Sponsor to withhold and remit a percentage of the prize&apos;s value; the winner will be
-              notified of any such withholding before the prize is delivered.
+              Internal Revenue Service on Form W-2G, not Form 1099, if required by applicable law. The Sponsor will
+              request a completed IRS Form W-9 from the potential winner before delivering the prize. The Sponsor may also
+              request any additional information reasonably necessary to comply with federal, state, or local tax
+              reporting or withholding obligations.
+            </p>
+            <p className="mt-4">
+              If the fair market value of the prize, less the amount, if any, paid for the winning entry, exceeds $5,000,
+              federal law generally requires withholding on sweepstakes winnings. For a noncash prize, the Sponsor may
+              require the winner to remit the required withholding amount to the Sponsor before the prize is delivered, or
+              the Sponsor may elect, in its discretion, to gross up the prize and remit the required withholding amount
+              itself.
+            </p>
+            <p className="mt-4">
+              Delivery of the prize is conditioned on the winner&apos;s completion of all required tax documentation and
+              satisfaction of all applicable withholding requirements. The Sponsor will not deliver the prize until all
+              required withholding and reporting requirements have been satisfied.
+            </p>
+            <p className="mt-4">
+              The winner is solely responsible for all federal, state, and local taxes and any other costs or expenses
+              associated with acceptance, possession, use, or disposition of the prize.
             </p>
           </section>
 

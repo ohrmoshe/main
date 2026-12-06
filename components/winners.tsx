@@ -1,12 +1,14 @@
 export function Winners() {
   const winners = [
-    { month: "November 2026", name: "Eliyahou D.", watch: "Rolex Datejust 41 · Blue dial", city: "Los Angeles, CA" },
-    { month: "October 2026", name: "I. Cherem", watch: "Rolex GMT-Master II · Batgirl", city: "Long Branch, NJ" },
-    { month: "September 2026", name: "A. Gringuz", watch: "Rolex Datejust 41 · Mint green dial", city: "Los Angeles, CA" },
-    { month: "August 2026", name: "K. Aharon", watch: "Rolex GMT-Master II · Bruce Wayne", city: "Los Angeles, CA" },
-    { month: "July 2026", name: "M. Doron", watch: "Rolex GMT-Master II · Root Beer", city: "Los Angeles, CA" },
-    { month: "May 2026", name: "F. Schneider", watch: "Rolex GMT-Master II · Full Gold", city: "Jackson, NJ" },
-    { month: "January 2026", name: "Y. Jacobowitz", watch: "Rolex Batman · GMT-Master II", city: "Lakewood, NJ" },
+    // Per Official Rules Section 12: first name (or first initial) and state only.
+    // List only winners who signed the publicity release.
+    { month: "November 2026", name: "Eliyahou", watch: "Rolex Datejust 41 · Blue dial", state: "California" },
+    { month: "October 2026", name: "I.", watch: "Rolex GMT-Master II · Batgirl", state: "New Jersey" },
+    { month: "September 2026", name: "A.", watch: "Rolex Datejust 41 · Mint green dial", state: "California" },
+    { month: "August 2026", name: "K.", watch: "Rolex GMT-Master II · Bruce Wayne", state: "California" },
+    { month: "July 2026", name: "M.", watch: "Rolex GMT-Master II · Root Beer", state: "California" },
+    { month: "May 2026", name: "F.", watch: "Rolex GMT-Master II · Full Gold", state: "New Jersey" },
+    { month: "January 2026", name: "Y.", watch: "Rolex Batman · GMT-Master II", state: "New Jersey" },
   ]
 
   return (
@@ -32,7 +34,7 @@ export function Winners() {
                 <strong className="text-text">{winner.name}</strong>
               </p>
               <p className="my-2 text-muted-foreground">{winner.watch}</p>
-              <p className="my-2 text-muted-foreground">{winner.city}</p>
+              <p className="my-2 text-muted-foreground">{winner.state}</p>
             </article>
           ))}
         </div>

@@ -59,7 +59,6 @@ function OfferTier({ token, tier }: { token: string; tier: WinbackTier }) {
         </div>
         <div className="flex items-center gap-2 mb-3.5">
           <span className="text-cream/50 line-through decoration-2">${originalPrice}/mo</span>
-          <span className="text-gold2 font-bold text-sm">${tier.pricePerEntry}/entry</span>
         </div>
         <p className="text-cream/80 text-[0.94rem]">{tier.description}</p>
         <button
