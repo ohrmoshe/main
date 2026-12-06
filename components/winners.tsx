@@ -6,7 +6,7 @@ export function Winners() {
     { month: "October 2026", name: "Isaac", watch: "Rolex GMT-Master II · Batgirl", state: "New Jersey" },
     { month: "September 2026", name: "Adam", watch: "Rolex Datejust 41 · Mint green dial", state: "California" },
     { month: "August 2026", name: "Kai", watch: "Rolex GMT-Master II · Bruce Wayne", state: "California" },
-    { month: "July 2026", name: "Micheal", watch: "Rolex GMT-Master II · Root Beer", state: "California" },
+    { month: "July 2026", name: "Michael", watch: "Rolex GMT-Master II · Root Beer", state: "California" },
     { month: "May 2026", name: "Freddy", watch: "Rolex GMT-Master II · Full Gold", state: "New Jersey" },
     { month: "January 2026", name: "Yosef", watch: "Rolex Batman · GMT-Master II", state: "New Jersey" },
   ]
