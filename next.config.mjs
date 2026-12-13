@@ -8,7 +8,7 @@ const nextConfig = {
     return [
       {
         source: "/onetime",
-        destination: "https://harpgive.com/watchnlearn",
+        destination: "https://harpgive.com/watchnlearn?wo=wo",
         permanent: false,
       },
     ]
