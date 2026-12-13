@@ -4,6 +4,15 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/onetime",
+        destination: "https://harpgive.com/watchnlearn",
+        permanent: false,
+      },
+    ]
+  },
   // Security headers help browsers and corporate/network filters trust the site
   // and reduce "potential risk / unsafe site" warnings.
   async headers() {
