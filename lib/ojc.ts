@@ -4,16 +4,45 @@ import { OJC_SPLIT_MONTHS } from "@/lib/ojc-config"
 
 const BASE_URL = "https://api.ojcfund.org:3391/api"
 
+const ORG_TAX_ID = "333914717"
+const ORG_KEY_TTL_MS = 60 * 60 * 1000
+
+let cachedOrgKey: { value: string; expiresAt: number } | null = null
+
 function getConfig() {
   const username = process.env.OJC_API_USERNAME?.trim()
   const password = process.env.OJC_API_PASSWORD?.trim()
-  const orgId = process.env.OJC_API_KEY?.trim()
-  if (!username || !password || !orgId) return null
+  if (!username || !password) return null
   return {
     authorization: `Basic ${Buffer.from(`${username}:${password}`).toString("base64")}`,
-    orgId,
+    fallbackOrgId: process.env.OJC_API_KEY?.trim().replace(/^["']|["']$/g, "") || null,
     splitMonths: OJC_SPLIT_MONTHS,
   }
+}
+
+// OJC issues the org key per account, so a hand-copied key can drift from the one tied to these credentials.
+async function resolveOrgId(authorization: string, fallback: string | null) {
+  if (cachedOrgKey && cachedOrgKey.expiresAt > Date.now()) return cachedOrgKey.value
+  try {
+    const res = await fetch(`${BASE_URL}/organizations/orgapikey/${ORG_TAX_ID}`, {
+      headers: { Authorization: authorization },
+      cache: "no-store",
+      signal: AbortSignal.timeout(15_000),
+    })
+    if (res.ok) {
+      const data: unknown = await res.json()
+      const orgs = (Array.isArray(data) ? data : [data]) as { APIKey?: unknown }[]
+      const key = orgs.find((org) => typeof org?.APIKey === "string" && org.APIKey)?.APIKey as string | undefined
+      if (key) {
+        cachedOrgKey = { value: key, expiresAt: Date.now() + ORG_KEY_TTL_MS }
+        return key
+      }
+    }
+    console.error("[ojc] Org key lookup returned no key", { status: res.status })
+  } catch (error) {
+    console.error("[ojc] Org key lookup failed:", error instanceof Error ? error.message : String(error))
+  }
+  return fallback
 }
 
 export type OjcChargeResult = { ok: true; referenceNumber: string } | { ok: false; error: string }
@@ -38,7 +67,13 @@ export async function chargeOjcCard(input: {
 }): Promise<OjcChargeResult> {
   const config = getConfig()
   if (!config) {
-    console.error("[ojc] Missing OJC_API_USERNAME, OJC_API_PASSWORD, or OJC_API_KEY")
+    console.error("[ojc] Missing OJC_API_USERNAME or OJC_API_PASSWORD")
+    return { ok: false, error: UNAVAILABLE }
+  }
+
+  const orgId = await resolveOrgId(config.authorization, config.fallbackOrgId)
+  if (!orgId) {
+    console.error("[ojc] No organization key available")
     return { ok: false, error: UNAVAILABLE }
   }
 
@@ -54,7 +89,7 @@ export async function chargeOjcCard(input: {
       body: JSON.stringify({
         CardNo: input.cardNumber,
         ExpDate: `${input.expMonth}${input.expYear}`,
-        OrgId: config.orgId,
+        OrgId: orgId,
         Amount: totalDollars,
         ExternalreferenceId: input.externalReferenceId,
         SplitByMonths: months,
