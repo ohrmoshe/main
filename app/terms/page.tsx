@@ -55,7 +55,7 @@ export default function TermsPage() {
               Each monthly drawing begins on the fifteenth day of the calendar month and ends at 07:59:59 p.m. Pacific
               Time on the fifteenth of the next calendar month (each, a &ldquo;Drawing Period&rdquo;). A new Drawing
               Period, with a new prize, begins immediately after each drawing. The current Drawing Period begins at 08:00:00
-              p.m. Pacific Time on November 15, 2026 and ends at 07:59:59 p.m. Pacific Time on December 15, 2026.
+              p.m. Pacific Time on December 15, 2026 and ends at 07:59:59 p.m. Pacific Time on January 17, 2027.
             </p>
           </section>
 
@@ -108,7 +108,7 @@ export default function TermsPage() {
               applicable Drawing Period, without regard to whether the entry was submitted under Section 4(a), 4(b), or
               4(c). The drawing will be conducted by the Sponsor, or an independent third party engaged by the Sponsor,
               using a method designed to ensure each eligible entry has an equal chance of being selected. The drawing for
-              the current Drawing Period will be held on December 15, 2026 at 08:00 p.m. Pacific Time and, when
+              the current Drawing Period will be held on January 17, 2027 at 08:00 p.m. Pacific Time and, when
               practicable, will be livestreamed on Zoom.
             </p>
           </section>
@@ -124,8 +124,8 @@ export default function TermsPage() {
           <section>
             <h2 className="font-heading text-2xl text-teal mb-4">8. Prizes</h2>
             <p>
-              One (1) prize will be awarded per Drawing Period. The prize for the current Drawing Period is a Rolex
-              Sky-Dweller 42, Ref. 336934, with an approximate retail value (&ldquo;ARV&rdquo;) of $28,000. No cash or other substitution for the prize is
+              One (1) prize will be awarded per Drawing Period. The prize for the current Drawing Period is to be
+              determined and will be announced on the Sweepstakes website before the drawing. No cash or other substitution for the prize is
               permitted, except that the Sponsor may, in its sole discretion, substitute a prize of comparable or greater
               value if the advertised prize becomes unavailable. Only one (1) prize will be awarded per Drawing Period,
               and only one (1) prize will be awarded per person, household, or address across all Drawing Periods in any

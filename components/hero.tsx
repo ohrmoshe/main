@@ -3,7 +3,7 @@ import Link from "next/link"
 import { getDrawingInfo } from "@/lib/drawing"
 import { getEntryStats } from "@/app/actions/stats"
 import { ONE_TIME_ENTRY_ENABLED } from "@/lib/products"
-import { CURRENT_PRIZE, PRIZE_INCREASE_LABEL, PRIZE_VALUE_LABEL } from "@/lib/prize"
+import { CURRENT_PRIZE, PRIZE_INCREASE_LABEL, PRIZE_TBD_LABEL, PRIZE_VALUE_LABEL } from "@/lib/prize"
 import { CountdownClock } from "./countdown-clock"
 import { FREE_ENTRY_HREF } from "./sweepstakes-disclosure"
 
@@ -41,13 +41,19 @@ export async function Hero() {
                 <span className="block text-gold2">Eternal Impact.</span>
               </h1>
               <div className="text-[0.58rem] md:text-[0.66rem] font-extrabold tracking-[0.16em] uppercase text-gold lg:mb-4">
-                Support a Kollel · Win a {PRIZE_VALUE_LABEL} Watch
+                Support a Kollel · Win a {PRIZE_VALUE_LABEL ? `${PRIZE_VALUE_LABEL} ` : "Luxury "}Watch
               </div>
             </div>
           </div>
           <p className="text-[0.98rem] md:text-[1.1rem] leading-relaxed text-cream/85 max-w-[560px] mt-3 lg:mt-0 text-pretty">
-            This month&apos;s prize is a {PRIZE_VALUE_LABEL} {CURRENT_PRIZE.shortName}
-            {PRIZE_INCREASE_LABEL && <> — {PRIZE_INCREASE_LABEL} more than last month&apos;s watch</>}, drawn{" "}
+            {CURRENT_PRIZE ? (
+              <>
+                This month&apos;s prize is a {PRIZE_VALUE_LABEL} {CURRENT_PRIZE.shortName}
+                {PRIZE_INCREASE_LABEL && <> — {PRIZE_INCREASE_LABEL} more than last month&apos;s watch</>}, drawn{" "}
+              </>
+            ) : (
+              <>This month&apos;s prize is to be determined, drawn </>
+            )}
             <strong className="text-cream">live on Zoom</strong>. Your monthly gift supports a Kollel of Torah
             learning, or you can{" "}
             <Link href={FREE_ENTRY_HREF} className="text-gold2 underline underline-offset-2 hover:text-gold">
@@ -112,49 +118,62 @@ export async function Hero() {
             monthly raffle are immediately visible right under the headline */}
         <aside className="order-3 lg:order-none lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center rounded-[28px] border border-gold/70 bg-cream/[0.11] p-5 md:p-7 shadow-[0_24px_70px_rgba(200,155,92,0.22)]">
 
-          <div className="relative rounded-[22px] bg-cream2 p-2 md:p-3 flex flex-col items-center justify-center text-center mb-5 min-h-[220px] md:min-h-[300px] overflow-hidden">
-            <div className="absolute top-3 left-3 z-10 text-[0.7rem] font-extrabold tracking-[0.18em] uppercase text-gold">
-              This Month&apos;s Prize
-            </div>
-            <Image
-              src={CURRENT_PRIZE.image}
-              alt={CURRENT_PRIZE.imageAlt}
-              width={900}
-              height={900}
-              className="h-auto w-full object-contain"
-            />
-          </div>
-
-          <h3 className="font-heading text-3xl md:text-4xl font-light leading-none">{CURRENT_PRIZE.name}</h3>
-          <p className="text-cream/70 text-xs mt-1.5">{CURRENT_PRIZE.details}</p>
-          <p className="text-cream/85 text-sm leading-relaxed mt-3 text-pretty">{CURRENT_PRIZE.description}</p>
-          <ul className="flex flex-wrap gap-2 mt-3">
-            {CURRENT_PRIZE.highlights.map((highlight) => (
-              <li
-                key={highlight}
-                className="rounded-full border border-cream/25 px-3 py-1 text-xs font-semibold text-cream/90"
-              >
-                {highlight}
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-2 rounded-[20px] border border-gold/50 bg-teal2/50 px-5 py-4 mt-5 mb-5">
-            <div>
-              <div className="text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-gold">Prize value</div>
-              <div className="font-heading text-5xl md:text-6xl font-light leading-none text-gold2 mt-1">
-                {PRIZE_VALUE_LABEL}
+          {CURRENT_PRIZE ? (
+            <>
+              <div className="relative rounded-[22px] bg-cream2 p-2 md:p-3 flex flex-col items-center justify-center text-center mb-5 min-h-[220px] md:min-h-[300px] overflow-hidden">
+                <div className="absolute top-3 left-3 z-10 text-[0.7rem] font-extrabold tracking-[0.18em] uppercase text-gold">
+                  This Month&apos;s Prize
+                </div>
+                <Image
+                  src={CURRENT_PRIZE.image}
+                  alt={CURRENT_PRIZE.imageAlt}
+                  width={900}
+                  height={900}
+                  className="h-auto w-full object-contain"
+                />
               </div>
+
+              <h3 className="font-heading text-3xl md:text-4xl font-light leading-none">{CURRENT_PRIZE.name}</h3>
+              <p className="text-cream/70 text-xs mt-1.5">{CURRENT_PRIZE.details}</p>
+              <p className="text-cream/85 text-sm leading-relaxed mt-3 text-pretty">{CURRENT_PRIZE.description}</p>
+              <ul className="flex flex-wrap gap-2 mt-3">
+                {CURRENT_PRIZE.highlights.map((highlight) => (
+                  <li
+                    key={highlight}
+                    className="rounded-full border border-cream/25 px-3 py-1 text-xs font-semibold text-cream/90"
+                  >
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-2 rounded-[20px] border border-gold/50 bg-teal2/50 px-5 py-4 mt-5 mb-5">
+                <div>
+                  <div className="text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-gold">Prize value</div>
+                  <div className="font-heading text-5xl md:text-6xl font-light leading-none text-gold2 mt-1">
+                    {PRIZE_VALUE_LABEL}
+                  </div>
+                </div>
+                {PRIZE_INCREASE_LABEL && (
+                  <p className="text-sm leading-snug text-cream/85">
+                    <strong className="block font-heading text-2xl font-light leading-none text-cream">
+                      +{PRIZE_INCREASE_LABEL}
+                    </strong>
+                    over last month&apos;s watch
+                  </p>
+                )}
+              </div>
+            </>
+          ) : (
+            <div className="rounded-[22px] border border-gold/50 bg-teal2/50 px-5 py-10 md:py-14 text-center mb-5">
+              <div className="text-[0.7rem] font-extrabold tracking-[0.18em] uppercase text-gold">
+                This Month&apos;s Prize
+              </div>
+              <h3 className="font-heading text-4xl md:text-5xl font-light leading-none text-gold2 mt-3 text-balance">
+                {PRIZE_TBD_LABEL}
+              </h3>
             </div>
-            {PRIZE_INCREASE_LABEL && (
-              <p className="text-sm leading-snug text-cream/85">
-                <strong className="block font-heading text-2xl font-light leading-none text-cream">
-                  +{PRIZE_INCREASE_LABEL}
-                </strong>
-                over last month&apos;s watch
-              </p>
-            )}
-          </div>
+          )}
 
           <div className="pt-5 border-t border-cream/15">
             <div className="text-[0.72rem] font-extrabold tracking-[0.16em] uppercase text-gold mb-1.5">
