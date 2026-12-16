@@ -2,6 +2,7 @@ export function Winners() {
   const winners = [
     // Per Official Rules Section 12: first name, last initial, and state only.
     // List only winners who signed the publicity release.
+    { month: "December 2026", name: "Gabriel A.", watch: "Rolex Sky-Dweller · Green dial", state: "Los Angeles, California" },
     { month: "November 2026", name: "Eliyahou D.", watch: "Rolex Datejust 41 · Blue dial", state: "California" },
     { month: "October 2026", name: "Isaac C.", watch: "Rolex GMT-Master II · Batgirl", state: "New Jersey" },
     { month: "September 2026", name: "Adam G.", watch: "Rolex Datejust 41 · Mint green dial", state: "California" },

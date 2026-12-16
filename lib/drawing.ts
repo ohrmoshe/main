@@ -69,6 +69,10 @@ function drawingMonthMeta(
   if (year === 2026 && month === 7) {
     return { date: easternWallClock(2026, 7, 16, 19, 0), day: 16, timeLabel: "7:00 PM EST" }
   }
+  // The January 2027 drawing is moved to January 17th at 8:00 PM Pacific.
+  if (year === 2027 && month === 0) {
+    return { date: pacificWallClock(2027, 0, 17, 20, 0), day: 17, timeLabel: "8:00 PM PST" }
+  }
   return { date: pacificWallClock(year, month, 15, 20, 0), day: 15, timeLabel: "8:00 PM PST" }
 }
 
@@ -83,9 +87,17 @@ function drawingMonthMeta(
 // One-time donations and brand-new subscriptions made on Aug 16 are fresh
 // entries and count for August, right up to the drawing instant. This is why
 // the cutoff depends on the charge `type`.
+//
+// The January 2027 drawing was moved to Jan 17 (8:00 PM Pacific). Subscription
+// RENEWALS keep the normal cutoff of Jan 15 at 8:00 PM Pacific — renewals billed
+// after that roll forward into February. New subscriptions, one-time donations,
+// and manual donations count for January right up to Jan 17 at 8:00 PM Pacific.
 function drawingCutoff(year: number, month: number, type?: string): Date {
   if (year === 2026 && month === 7 && type === "subscription_renewal") {
     return pacificWallClock(2026, 7, 16, 0, 0)
+  }
+  if (year === 2027 && month === 0 && type === "subscription_renewal") {
+    return pacificWallClock(2027, 0, 15, 20, 0)
   }
   return drawingMonthMeta(year, month).date
 }

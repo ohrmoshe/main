@@ -1,25 +1,29 @@
-// This month's prize. Update every field here when the watch changes —
-// `previousValueUsd` is the advertised value of the watch drawn the month
-// before, and the "more than last month" line only shows while this month's
-// value is higher.
-export const CURRENT_PRIZE = {
-  name: "Rolex Sky-Dweller 42",
-  shortName: "Rolex Sky-Dweller",
-  details: "Ref. 336934 · Green Dial · Jubilee Bracelet",
-  description:
-    "Rolex's annual-calendar travel watch: a second time zone on the dial and a date that only needs setting once a year.",
-  highlights: ["Annual calendar", "Second time zone", "Fluted white gold bezel"],
-  image: "/images/rolex-sky-dweller-336934-green.avif",
-  imageAlt: "Rolex Sky-Dweller 42mm reference 336934 with green dial, fluted bezel, and Jubilee bracelet",
-  valueUsd: 28000,
-  previousValueUsd: 17000,
+export type Prize = {
+  name: string
+  shortName: string
+  details: string
+  description: string
+  highlights: string[]
+  image: string
+  imageAlt: string
+  valueUsd: number
+  previousValueUsd: number
 }
+
+// This month's prize. Set to `null` while the prize is still to be determined —
+// the site then shows "To Be Determined" instead of a watch, image, and value.
+// When a watch is chosen, fill in every field. `previousValueUsd` is the
+// advertised value of the watch drawn the month before, and the "more than last
+// month" line only shows while this month's value is higher.
+export const CURRENT_PRIZE = null as Prize | null
+
+export const PRIZE_TBD_LABEL = "To Be Determined"
 
 export function formatUsd(amount: number): string {
   return `$${amount.toLocaleString("en-US")}`
 }
 
-export const PRIZE_VALUE_LABEL = formatUsd(CURRENT_PRIZE.valueUsd)
+export const PRIZE_VALUE_LABEL: string | null = CURRENT_PRIZE ? formatUsd(CURRENT_PRIZE.valueUsd) : null
 
-const increase = CURRENT_PRIZE.valueUsd - CURRENT_PRIZE.previousValueUsd
+const increase = CURRENT_PRIZE ? CURRENT_PRIZE.valueUsd - CURRENT_PRIZE.previousValueUsd : 0
 export const PRIZE_INCREASE_LABEL: string | null = increase > 0 ? formatUsd(increase) : null

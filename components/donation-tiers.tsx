@@ -138,7 +138,7 @@ export function DonationTiers() {
                 </h2>
                 <p className="text-cream/75 text-[1.02rem] leading-relaxed text-pretty">
                   Support Torah learning with a monthly gift and receive entries in every drawing for this
-                  month&apos;s {PRIZE_VALUE_LABEL} {CURRENT_PRIZE.shortName}.
+                  month&apos;s {CURRENT_PRIZE ? `${PRIZE_VALUE_LABEL} ${CURRENT_PRIZE.shortName}` : "prize"}.
                 </p>
               </div>
 
