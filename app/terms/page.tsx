@@ -124,8 +124,9 @@ export default function TermsPage() {
           <section>
             <h2 className="font-heading text-2xl text-teal mb-4">8. Prizes</h2>
             <p>
-              One (1) prize will be awarded per Drawing Period. The prize for the current Drawing Period is to be
-              determined and will be announced on the Sweepstakes website before the drawing. No cash or other substitution for the prize is
+              One (1) prize will be awarded per Drawing Period. The prize for the current Drawing Period, to be
+              drawn on January 17, 2027, is a Rolex GMT-Master II, Oyster, 40 mm, Oystersteel, Ref. 126710BLNR, with an
+              approximate retail value (&ldquo;ARV&rdquo;) of $17,000. No cash or other substitution for the prize is
               permitted, except that the Sponsor may, in its sole discretion, substitute a prize of comparable or greater
               value if the advertised prize becomes unavailable. Only one (1) prize will be awarded per Drawing Period,
               and only one (1) prize will be awarded per person, household, or address across all Drawing Periods in any
