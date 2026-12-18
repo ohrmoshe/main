@@ -39,6 +39,18 @@ export function Winners() {
             </article>
           ))}
         </div>
+
+        {/* PENDING LEGAL REVIEW (Ellis Carter) before going live */}
+        <p className="mt-8 text-center text-sm text-muted-foreground text-pretty">
+          Missing a month? We&apos;re adding every past drawing to this list.{" "}
+          <a
+            href="mailto:amit@watchnlearn.org"
+            className="text-teal underline underline-offset-2 hover:text-gold"
+          >
+            Email us
+          </a>{" "}
+          for the full record.
+        </p>
       </div>
     </section>
   )

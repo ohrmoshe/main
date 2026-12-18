@@ -35,9 +35,30 @@ const jost = localFont({
   variable: '--font-sans',
 })
 
+const SITE_TITLE = 'Watch & Learn | Monthly watch drawing supporting Torah learning'
+const SITE_DESCRIPTION =
+  "This month's prize is drawn live on Zoom. Your monthly gift supports a Kollel of Torah learning, or you can enter free by mail."
+
 export const metadata: Metadata = {
-  title: 'Watch & Learn | Support a Kollel · Win a Watch',
-  description: 'Every donation fuels a Kollel dedicated to Torah learning. As a token of our gratitude, you\'ll be entered to win a luxury timepiece — drawn live every month.',
+  metadataBase: new URL('https://watchnlearn.org'),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: {
+    // Relative so each page (e.g. /terms) canonicalizes to its own URL.
+    canonical: './',
+  },
+  openGraph: {
+    type: 'website',
+    siteName: 'watchNlearn.org',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: './',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
   icons: {
     icon: '/favicon.png',
     apple: '/favicon.png',
