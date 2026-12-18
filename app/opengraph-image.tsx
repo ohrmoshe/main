@@ -1,7 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { ImageResponse } from 'next/og'
-import sharp from 'sharp'
 import { CURRENT_PRIZE } from '@/lib/prize'
 
 export const alt = 'watchNlearn.org | Monthly watch drawing supporting Torah learning'
@@ -15,15 +14,20 @@ const GOLD_LIGHT = '#e1c08d'
 const CREAM = '#f7f1e8'
 const CREAM_SOFT = '#fbf8f2'
 
-// Satori cannot decode AVIF (the prize photos are AVIF), so every image is
-// re-encoded to a small PNG data URI first.
-async function toPngDataUri(publicPath: string, width: number, height: number) {
-  const file = await readFile(path.join(process.cwd(), 'public', publicPath))
-  const png = await sharp(file)
-    .resize(width, height, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .png()
-    .toBuffer()
-  return `data:image/png;base64,${png.toString('base64')}`
+// Satori cannot decode AVIF, so the OG image reads small pre-converted JPEG/PNG
+// copies from public/images/og/ (same base name as the prize photo). No native
+// image library is used. Returns null when the file does not exist.
+async function readOgImage(fileName: string, mime: 'image/jpeg' | 'image/png') {
+  try {
+    const file = await readFile(path.join(process.cwd(), 'public', 'images', 'og', fileName))
+    return `data:${mime};base64,${file.toString('base64')}`
+  } catch {
+    return null
+  }
+}
+
+function prizeJpegName(image: string) {
+  return `${path.basename(image, path.extname(image))}.jpg`
 }
 
 function hasUsablePrize(prize: typeof CURRENT_PRIZE): prize is NonNullable<typeof CURRENT_PRIZE> {
@@ -34,11 +38,13 @@ function hasUsablePrize(prize: typeof CURRENT_PRIZE): prize is NonNullable<typeo
 }
 
 export default async function OpengraphImage() {
+  const prizePhoto =
+    hasUsablePrize(CURRENT_PRIZE) ? await readOgImage(prizeJpegName(CURRENT_PRIZE.image), 'image/jpeg') : null
   const background = `linear-gradient(135deg, ${GREEN}, ${GREEN_DARK})`
   const fontFamily = 'sans-serif'
 
-  if (!hasUsablePrize(CURRENT_PRIZE)) {
-    const logo = await toPngDataUri('images/watchnlearn-logo.png', 560, 280)
+  if (!hasUsablePrize(CURRENT_PRIZE) || !prizePhoto) {
+    const logo = await readOgImage('watchnlearn-logo.png', 'image/png')
 
     return new ImageResponse(
       (
@@ -56,7 +62,7 @@ export default async function OpengraphImage() {
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logo} width={560} height={280} alt="" />
+          {logo ? <img src={logo} width={560} height={280} alt="" /> : null}
           <div
             style={{
               display: 'flex',
@@ -86,7 +92,6 @@ export default async function OpengraphImage() {
   }
 
   const prize = CURRENT_PRIZE
-  const watchImage = await toPngDataUri(prize.image.replace(/^\//, ''), 480, 480)
   const nameSize = prize.name.length > 22 ? 62 : 74
 
   return new ImageResponse(
@@ -174,7 +179,7 @@ export default async function OpengraphImage() {
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={watchImage} width={400} height={400} alt="" style={{ objectFit: 'contain' }} />
+            <img src={prizePhoto} width={400} height={400} alt="" style={{ objectFit: 'contain' }} />
           </div>
         </div>
       </div>
