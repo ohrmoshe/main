@@ -1,5 +1,5 @@
 
-export function HowItWorks() {
+export function HowItWorks({ oneTime = false }: { oneTime?: boolean }) {
   return (
     <section className="py-10 md:py-14 px-5 lg:px-0 bg-cream" id="how">
       <div className="w-full max-w-[1180px] mx-auto">
@@ -15,13 +15,21 @@ export function HowItWorks() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Step
             number="01"
-            title="Make a Donation"
-            description="Choose a giving tier that feels right. Every donation goes directly toward supporting Torah learning in our community."
+            title={oneTime ? "Make a One-Time Donation" : "Make a Donation"}
+            description={
+              oneTime
+                ? "Choose the one-time gift that feels right. Every donation goes directly toward supporting Torah learning in our community. There is nothing to subscribe to and you will not be charged again."
+                : "Choose a giving tier that feels right. Every donation goes directly toward supporting Torah learning in our community."
+            }
           />
           <Step
             number="02"
             title="You're Entered"
-            description="As a token of appreciation, you're entered into our monthly drawing. You can also enter free by mail, and every entry has the same chance of winning."
+            description={
+              oneTime
+                ? "As a token of appreciation, you're entered into this drawing only. You can also enter free by mail, and every entry has the same chance of winning."
+                : "As a token of appreciation, you're entered into our monthly drawing. You can also enter free by mail, and every entry has the same chance of winning."
+            }
           />
           <Step
             number="03"
