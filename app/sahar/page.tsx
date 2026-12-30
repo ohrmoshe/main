@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import { SaharHero } from "@/components/sahar-hero"
 import { SaharTiers } from "@/components/sahar-tiers"
+import { Winners } from "@/components/winners"
+import { About } from "@/components/about"
 import { Footer } from "@/components/footer"
 import { ReferralCapture } from "@/components/referral-capture"
 
@@ -33,6 +35,8 @@ export default function SaharPage() {
       <ReferralCapture />
       <SaharHero />
       <SaharTiers />
+      <Winners />
+      <About />
       <Footer oneTime />
     </main>
   )
