@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { WHATSAPP_GROUP_URL, WhatsAppIcon } from "./whatsapp"
 
-export function Footer() {
+export function Footer({ oneTime = false }: { oneTime?: boolean }) {
   return (
     <footer className="bg-teal2 text-cream py-14 px-5 lg:px-0">
       <div className="w-full max-w-[1180px] mx-auto">
@@ -30,11 +30,13 @@ export function Footer() {
           <div>
             <h3 className="font-semibold mb-3">Links</h3>
             <div className="flex flex-wrap gap-3 text-cream/80 text-sm">
-              <Link href="#how" className="hover:text-gold2 transition-colors">How It Works</Link>
+              {!oneTime && <Link href="#how" className="hover:text-gold2 transition-colors">How It Works</Link>}
               <Link href="#top" className="hover:text-gold2 transition-colors">The Prize</Link>
               <Link href="#donate" className="hover:text-gold2 transition-colors">Donate</Link>
-              <Link href="#winners" className="hover:text-gold2 transition-colors">Winners</Link>
-              <Link href="/cancel" className="hover:text-gold2 transition-colors">Cancel Subscription</Link>
+              {!oneTime && <Link href="#winners" className="hover:text-gold2 transition-colors">Winners</Link>}
+              {!oneTime && (
+                <Link href="/cancel" className="hover:text-gold2 transition-colors">Cancel Subscription</Link>
+              )}
               <Link href="/terms" className="hover:text-gold2 transition-colors">Terms &amp; Conditions</Link>
               <Link href="/privacy" className="hover:text-gold2 transition-colors">Privacy Policy</Link>
             </div>

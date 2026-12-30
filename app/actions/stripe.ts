@@ -8,6 +8,7 @@ import {
   ONE_TIME_PRICE_CENTS,
   ONE_TIME_ENTRY_ENABLED,
   ONE_TIME_ENTRY_CLOSED_MESSAGE,
+  SAHAR_TIERS,
 } from "@/lib/products"
 import { isDealActive, DEAL_DISCOUNT, getDealPriceCents } from "@/lib/deal"
 import { getDrawingInfo } from "@/lib/drawing"
@@ -220,6 +221,67 @@ export async function createOneTimeCheckout(
     return { url: session.url }
   } catch (error) {
     console.error("[v0] Error creating one-time checkout:", error)
+    throw error
+  }
+}
+
+// One-time checkout for the /sahar page. Fixed tiers only, never recurring.
+// Uses its own tier list, so it is independent of the site-wide
+// ONE_TIME_ENTRY_ENABLED switch that governs the prize wheel on the main page.
+export async function createSaharCheckout(tierId: string, consent?: { email: boolean; sms: boolean }) {
+  try {
+    const tier = SAHAR_TIERS.find((t) => t.id === tierId)
+    if (!tier) {
+      throw new Error("Invalid tier")
+    }
+
+    const headersList = await headers()
+    const origin = headersList.get("origin") || process.env.NEXT_PUBLIC_VERCEL_URL || "http://localhost:3000"
+    const referralCode = await getReferralCode()
+    const { entries, priceInCents: amountCents } = tier
+
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+      billing_address_collection: "required",
+      phone_number_collection: {
+        enabled: true,
+      },
+      line_items: [
+        {
+          price_data: {
+            currency: "usd",
+            product_data: {
+              name: `Watch & Learn - One-Time ${entries === 1 ? "Entry" : `${entries} Entries`}`,
+              description: `One-time donation supporting Kollel Ohr Moshe with ${entries} raffle ${entries === 1 ? "entry" : "entries"} for this drawing only`,
+            },
+            unit_amount: amountCents,
+          },
+          quantity: 1,
+        },
+      ],
+      metadata: {
+        site: SITE_ID,
+        entries: entries.toString(),
+        amountCents: amountCents.toString(),
+        type: "one_time",
+        source: "sahar",
+        emailConsent: consent?.email ? "true" : "false",
+        smsConsent: consent?.sms ? "true" : "false",
+        referralCode,
+      },
+      payment_intent_data: {
+        metadata: {
+          site: SITE_ID,
+          referralCode,
+        },
+      },
+      success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/sahar`,
+    })
+
+    return { url: session.url }
+  } catch (error) {
+    console.error("[v0] Error creating Sahar checkout:", error)
     throw error
   }
 }

@@ -110,3 +110,19 @@ export function calculateMonthlyCustomTier(amountCents: number): { entries: numb
   // Charge the actual amount entered; entries are based on amount ÷ 20
   return { entries, amountCents }
 }
+
+// --- /sahar page: one-time donations for the current drawing only ---
+// No recurring billing. Prices are fixed here and looked up by id on the server;
+// the browser never sends an amount.
+export interface SaharTier {
+  id: string
+  entries: number
+  priceInCents: number
+  featured?: boolean
+}
+
+export const SAHAR_TIERS: SaharTier[] = [
+  { id: "sahar-1-entry", entries: 1, priceInCents: 18000 },
+  { id: "sahar-3-entries", entries: 3, priceInCents: 26000, featured: true },
+  { id: "sahar-5-entries", entries: 5, priceInCents: 36000 },
+]
