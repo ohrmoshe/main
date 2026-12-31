@@ -89,7 +89,7 @@ export async function createCheckoutSession(
       mode: "subscription",
       discounts,
       custom_text: {
-        submit: { message: "Cancel anytime. Questions? Email amit@watchnlearn.org." },
+        submit: { message: "Cancel anytime. Questions? Email amit@watchnlearn.com." },
       },
       // Omitting payment_method_types lets Stripe automatically offer all
       // enabled methods, including Apple Pay & Google Pay wallets.

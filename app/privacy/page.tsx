@@ -91,7 +91,7 @@ export default function PrivacyPolicyPage() {
               <li>Opt out of marketing communications</li>
               <li>Cancel your subscription at any time</li>
             </ul>
-            <p className="mt-4">To exercise these rights, please contact us at <a href="mailto:amit@watchnlearn.org" className="text-gold hover:text-gold2">amit@watchnlearn.org</a>.</p>
+            <p className="mt-4">To exercise these rights, please contact us at <a href="mailto:amit@watchnlearn.com" className="text-gold hover:text-gold2">amit@watchnlearn.com</a>.</p>
           </section>
 
           <section>
@@ -116,7 +116,7 @@ export default function PrivacyPolicyPage() {
               Kollel Ohr Moshe<br />
               1428 S Shenandoah St #4<br />
               Los Angeles, CA 90035<br /><br />
-              Email: <a href="mailto:amit@watchnlearn.org" className="text-gold hover:text-gold2">amit@watchnlearn.org</a><br />
+              Email: <a href="mailto:amit@watchnlearn.com" className="text-gold hover:text-gold2">amit@watchnlearn.com</a><br />
               Phone: <a href="tel:+13106924235" className="text-gold hover:text-gold2">(310) 692-4235</a>
             </address>
           </section>

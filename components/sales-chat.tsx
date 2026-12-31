@@ -114,7 +114,7 @@ export function SalesChat() {
 
             {error && (
               <p className="text-[0.8rem] text-destructive text-center">
-                Something went wrong. Please try again, or email amit@watchnlearn.org.
+                Something went wrong. Please try again, or email amit@watchnlearn.com.
               </p>
             )}
             <div ref={endRef} />

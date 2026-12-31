@@ -70,7 +70,7 @@ export async function createOfferCheckoutSession(
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
     custom_text: {
-      submit: { message: "Cancel anytime. Questions? Email amit@watchnlearn.org." },
+      submit: { message: "Cancel anytime. Questions? Email amit@watchnlearn.com." },
     },
     billing_address_collection: "required",
     phone_number_collection: { enabled: true },

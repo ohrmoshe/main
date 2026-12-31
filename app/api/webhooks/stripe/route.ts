@@ -4,7 +4,7 @@ import { db } from "@/lib/db"
 import { donations, offerLinks } from "@/lib/db/schema"
 import { and, eq } from "drizzle-orm"
 import Stripe from "stripe"
-import { sendDonorConfirmation, sendAdminNotification } from "@/lib/email"
+import { sendDonorConfirmation, sendAdminNotification, sendRenewalConfirmation } from "@/lib/email"
 import { recordTransaction } from "@/lib/transactions"
 
 export async function POST(request: NextRequest) {
@@ -285,14 +285,17 @@ export async function POST(request: NextRequest) {
           ? new Date(invoice.status_transitions.paid_at * 1000)
           : new Date((invoice.created || Math.floor(Date.now() / 1000)) * 1000)
 
-        await recordTransaction({
+        const donorEmail = donor?.email || invoice.customer_email || ""
+        const donorName = donor?.name || invoice.customer_name || ""
+
+        const { inserted } = await recordTransaction({
           stripeInvoiceId: invoice.id,
           stripePaymentIntentId: paymentIntentId,
           stripeChargeId: chargeId,
           stripeCustomerId: customerId,
           stripeSubscriptionId: subscriptionId,
-          name: donor?.name || invoice.customer_name || "Unknown",
-          email: donor?.email || invoice.customer_email || "",
+          name: donorName || "Unknown",
+          email: donorEmail,
           amountCents,
           entries: donor?.entries ?? 0,
           type: isInitial ? "subscription_initial" : "subscription_renewal",
@@ -300,6 +303,19 @@ export async function POST(request: NextRequest) {
           referralCode: donor?.referralCode ?? null,
           chargedAt: paidAt,
         })
+
+        // Stripe sends both invoice.paid and invoice.payment_succeeded for the
+        // same invoice; `inserted` is only true the first time, so the donor is
+        // emailed once per renewal. The initial charge already gets the
+        // confirmation email from checkout.session.completed.
+        if (inserted && !isInitial && donorEmail) {
+          await sendRenewalConfirmation({
+            name: donorName,
+            email: donorEmail,
+            entries: donor?.entries ?? 0,
+            amount: amountCents / 100,
+          })
+        }
         break
       }
 
