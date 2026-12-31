@@ -5,6 +5,7 @@ import { getEntryStats } from "@/app/actions/stats"
 import { ONE_TIME_ENTRY_ENABLED } from "@/lib/products"
 import { CURRENT_PRIZE, PRIZE_INCREASE_LABEL, PRIZE_TBD_LABEL, PRIZE_VALUE_LABEL } from "@/lib/prize"
 import { CountdownClock } from "./countdown-clock"
+import { WhatsAppShareButton } from "./whatsapp-share-button"
 import { FREE_ENTRY_HREF } from "./sweepstakes-disclosure"
 
 const TRUST_POINTS = ["501(c)(3) nonprofit", "Live Zoom drawing", "Free mail-in entry"]
@@ -198,6 +199,7 @@ export async function Hero() {
           >
             Enter to Win
           </Link>
+          <WhatsAppShareButton className="mt-3" />
           <p className="text-cream/70 text-xs text-center mt-2.5">
             No donation necessary.{" "}
             <Link href={FREE_ENTRY_HREF} className="text-gold2 underline underline-offset-2 hover:text-gold">

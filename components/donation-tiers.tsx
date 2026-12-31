@@ -171,6 +171,15 @@ export function DonationTiers() {
               <p className="text-center text-cream/70 mt-6 text-sm">
                 Cancel anytime · Kollel Ohr Moshe is a 501(c)(3) organization
               </p>
+              <p className="text-center text-cream/60 mt-2 text-xs">
+                Trouble joining?{" "}
+                <a
+                  href="mailto:amit@watchnlearn.org"
+                  className="text-gold2 underline underline-offset-2 hover:text-gold"
+                >
+                  Email amit@watchnlearn.org
+                </a>
+              </p>
             </div>
 
             {withWheel && (
