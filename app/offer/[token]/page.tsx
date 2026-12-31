@@ -42,9 +42,9 @@ export default async function OfferPage({ params }: { params: Promise<{ token: s
   const tiers = getWinbackTiers()
 
   return (
-    <main className="min-h-screen bg-teal text-cream py-16 md:py-20 px-5 lg:px-0">
+    <main className="min-h-screen bg-teal text-cream py-10 md:py-16 px-5 lg:px-0">
       <div className="w-full max-w-[1180px] mx-auto">
-        <div className="text-center max-w-[760px] mx-auto mb-10">
+        <div className="text-center max-w-[760px] mx-auto mb-7 md:mb-8">
           <div className="text-[0.76rem] font-extrabold tracking-[0.16em] uppercase text-gold mb-2.5">
             Exclusive Win-Back Offer
           </div>
