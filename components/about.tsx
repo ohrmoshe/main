@@ -1,9 +1,9 @@
 export function About() {
   return (
-    <section className="py-16 md:py-20 px-5 lg:px-0 bg-cream" id="about">
-      <div className="w-full max-w-[1180px] mx-auto grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-12 items-start">
+    <section className="py-10 md:py-14 px-5 lg:px-0 bg-cream scroll-mt-16" id="about">
+      <div className="w-full max-w-[1180px] mx-auto grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-6 lg:gap-10 items-start">
         {/* Copy */}
-        <div className="bg-cream2 rounded-[32px] p-8 md:p-10 shadow-[0_24px_70px_rgba(18,54,54,0.16)]">
+        <div className="bg-cream2 rounded-[28px] p-6 md:p-9 shadow-[0_24px_70px_rgba(18,54,54,0.12)]">
           <div className="text-[0.76rem] font-extrabold tracking-[0.16em] uppercase text-gold mb-2.5">
             Who You&apos;re Supporting
           </div>
@@ -43,12 +43,12 @@ export function About() {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 gap-4.5 gap-y-5">
+        <div className="grid grid-cols-2 gap-3 md:gap-4">
           <Stat value="35+" label="Avreichim Learning Daily" />
           <Stat value="$30K" label="Monthly Stipends" />
           <Stat value="4" label="Locations Worldwide" />
           <Stat value="100%" label="Dedicated to Torah" />
-          <div className="col-span-2 bg-cream2 text-teal border border-teal/10 rounded-[26px] p-7 text-center">
+          <div className="col-span-2 bg-cream2 text-teal border border-teal/10 rounded-[20px] p-4 md:p-6 text-center text-sm">
             <strong className="block font-heading text-[1.6rem] text-gold">Locations</strong>
             Jerusalem (2) · Herzliya · Los Angeles
           </div>
@@ -60,8 +60,8 @@ export function About() {
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <div className="bg-teal text-cream rounded-[26px] p-7 text-center">
-      <strong className="block font-heading text-[2.5rem] text-gold2 leading-none mb-1">{value}</strong>
+    <div className="bg-teal text-cream rounded-[20px] p-4 md:p-6 text-center">
+      <strong className="block font-heading text-[2rem] md:text-[2.5rem] text-gold2 leading-none mb-1">{value}</strong>
       <span className="text-sm text-cream/85">{label}</span>
     </div>
   )

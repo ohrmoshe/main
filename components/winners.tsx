@@ -13,9 +13,9 @@ export function Winners() {
   ]
 
   return (
-    <section className="py-16 md:py-20 px-5 lg:px-0 bg-cream" id="winners">
+    <section className="py-10 md:py-14 px-5 lg:px-0 bg-cream2 scroll-mt-16" id="winners">
       <div className="w-full max-w-[1180px] mx-auto">
-        <div className="text-center max-w-[740px] mx-auto mb-10">
+        <div className="text-center max-w-[740px] mx-auto mb-6 md:mb-8">
           <div className="text-[0.76rem] font-extrabold tracking-[0.16em] uppercase text-gold mb-2.5">
             Past Drawings
           </div>
@@ -24,18 +24,16 @@ export function Winners() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
           {winners.map((winner) => (
             <article
               key={winner.month}
-              className="bg-cream2 rounded-[26px] p-7 border border-teal/[0.08] shadow-[0_14px_35px_rgba(18,54,54,0.07)]"
+              className="bg-cream2 rounded-[20px] p-4 md:p-5 border border-teal/[0.08] shadow-[0_14px_35px_rgba(18,54,54,0.07)]"
             >
-              <h3 className="font-heading text-[1.8rem] text-teal">{winner.month}</h3>
-              <p className="my-2 text-muted-foreground">
-                <strong className="text-text">{winner.name}</strong>
-              </p>
-              <p className="my-2 text-muted-foreground">{winner.watch}</p>
-              <p className="my-2 text-muted-foreground">{winner.state}</p>
+              <h3 className="font-heading text-[1.15rem] md:text-[1.4rem] leading-tight text-teal">{winner.month}</h3>
+              <p className="mt-2 text-sm font-semibold text-text">{winner.name}</p>
+              <p className="mt-0.5 text-[0.8rem] md:text-sm leading-snug text-muted-foreground">{winner.watch}</p>
+              <p className="mt-0.5 text-[0.8rem] md:text-sm leading-snug text-muted-foreground">{winner.state}</p>
             </article>
           ))}
         </div>

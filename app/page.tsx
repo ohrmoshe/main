@@ -8,6 +8,7 @@ import { Footer } from "@/components/footer"
 import { StickyDonateButton } from "@/components/sticky-donate-button"
 import { ReferralCapture } from "@/components/referral-capture"
 import { PromoPopup } from "@/components/promo-popup"
+import { SalesChat } from "@/components/sales-chat"
 
 // Always render fresh so the live entry counter reflects the current database
 export const dynamic = "force-dynamic"
@@ -25,6 +26,7 @@ export default function Home() {
       <About />
       <Footer />
       <StickyDonateButton />
+      <SalesChat />
     </main>
   )
 }
