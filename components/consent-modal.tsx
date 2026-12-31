@@ -72,7 +72,7 @@ export function ConsentModal({ isOpen, onClose, onSubmit, planDetails, donorsFun
 
         <div className="border-t border-teal/10 pt-6">
           <p className="text-sm text-teal/70 mb-4">
-            Stay connected with Watch &amp; Learn and Kollel Ohr Moshe:
+            Stay connected with Watch &amp; Learn and Kollel Ohr Moshe: (optional)
           </p>
 
           <label className="flex items-start gap-3 mb-4 cursor-pointer group">

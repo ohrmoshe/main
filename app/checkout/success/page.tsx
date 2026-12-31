@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { getCheckoutSession } from "@/app/actions/stripe"
+import { WhatsAppShareButton } from "@/components/whatsapp-share-button"
 
 export default async function CheckoutSuccessPage({
   searchParams,
@@ -60,6 +61,8 @@ export default async function CheckoutSuccessPage({
             : "You'll receive an email confirmation shortly. Your entries will be included in all future drawings as long as your subscription is active."}
         </p>
         
+        <WhatsAppShareButton className="mb-4 sm:max-w-xs sm:mx-auto" />
+
         <Link 
           href="/"
           className="inline-block px-12 py-4 border border-gold text-gold2 text-xs tracking-[0.35em] uppercase transition-colors hover:bg-gold hover:text-teal"

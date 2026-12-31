@@ -114,7 +114,7 @@ export function DonationTiers() {
           md up they sit side by side, and the subgrid rows line the two
           headings up and start the tiers and the wheel at the same height.
           Below md the switch shows one of them at a time. */}
-      <section className="py-16 md:py-20 px-5 lg:px-0 bg-teal text-cream" id="donate">
+      <section className="py-10 md:py-16 px-5 lg:px-0 bg-teal text-cream scroll-mt-16" id="donate">
         <div className="w-full max-w-[1180px] mx-auto">
           <DealBanner />
 
@@ -142,7 +142,7 @@ export function DonationTiers() {
                 </p>
               </div>
 
-              <div className={`grid grid-cols-1 sm:grid-cols-2 auto-rows-fr gap-4 ${withWheel ? "" : "lg:grid-cols-4"}`}>
+              <div className={`grid grid-cols-2 auto-rows-fr gap-3 sm:gap-4 ${withWheel ? "" : "lg:grid-cols-4"}`}>
                 {SUBSCRIPTION_TIERS.map((tier) => (
                   <Tier
                     key={tier.id}
@@ -170,6 +170,15 @@ export function DonationTiers() {
 
               <p className="text-center text-cream/70 mt-6 text-sm">
                 Cancel anytime · Kollel Ohr Moshe is a 501(c)(3) organization
+              </p>
+              <p className="text-center text-cream/60 mt-2 text-xs">
+                Trouble joining?{" "}
+                <a
+                  href="mailto:amit@watchnlearn.org"
+                  className="text-gold2 underline underline-offset-2 hover:text-gold"
+                >
+                  Email amit@watchnlearn.org
+                </a>
               </p>
             </div>
 
@@ -254,7 +263,7 @@ function Tier({
   return (
     <>
       <article
-        className={`relative rounded-[28px] p-6 md:p-5 xl:p-6 min-h-[310px] flex flex-col border ${
+        className={`relative rounded-[22px] sm:rounded-[28px] p-4 sm:p-6 md:p-5 xl:p-6 sm:min-h-[310px] flex flex-col border ${
           featured ? "bg-cream/[0.14] border-gold" : "bg-cream/[0.08] border-cream/15"
         }`}
       >
@@ -275,7 +284,7 @@ function Tier({
         {dealActive ? (
           <div className="my-2.5">
             <div className="flex flex-wrap items-baseline gap-x-2">
-              <span className="font-heading text-[3.4rem] md:text-[3rem] xl:text-[3.4rem] leading-none text-gold2">
+              <span className="font-heading text-[2.4rem] sm:text-[3.4rem] md:text-[3rem] xl:text-[3.4rem] leading-none text-gold2">
                 ${firstMonthPrice}
               </span>
               <span className="font-heading text-2xl text-cream/45 line-through decoration-2">${price}</span>
@@ -285,12 +294,14 @@ function Tier({
             </div>
           </div>
         ) : (
-          <div className="font-heading text-[3.4rem] md:text-[3rem] xl:text-[3.4rem] leading-none my-2.5">
+          <div className="font-heading text-[2.4rem] sm:text-[3.4rem] md:text-[3rem] xl:text-[3.4rem] leading-none my-2">
             ${price}
             <small className="font-heading text-base">/month</small>
           </div>
         )}
-        <p className="text-cream/80 text-[0.94rem] mb-4">{description}</p>
+        <p className="text-cream/80 text-[0.78rem] sm:text-[0.94rem] leading-snug sm:leading-normal mb-3 sm:mb-4">
+          {description}
+        </p>
         <button
           onClick={() => setShowConsentModal(true)}
           disabled={loading}

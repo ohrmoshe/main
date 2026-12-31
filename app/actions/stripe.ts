@@ -88,6 +88,9 @@ export async function createCheckoutSession(
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
       discounts,
+      custom_text: {
+        submit: { message: "Cancel anytime. Questions? Email amit@watchnlearn.org." },
+      },
       // Omitting payment_method_types lets Stripe automatically offer all
       // enabled methods, including Apple Pay & Google Pay wallets.
       billing_address_collection: "required",
