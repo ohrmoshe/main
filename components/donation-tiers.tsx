@@ -174,10 +174,10 @@ export function DonationTiers() {
               <p className="text-center text-cream/60 mt-2 text-xs">
                 Trouble joining?{" "}
                 <a
-                  href="mailto:amit@watchnlearn.org"
+                  href="mailto:amit@watchnlearn.com"
                   className="text-gold2 underline underline-offset-2 hover:text-gold"
                 >
-                  Email amit@watchnlearn.org
+                  Email amit@watchnlearn.com
                 </a>
               </p>
             </div>

@@ -42,7 +42,7 @@ export function Winners() {
         <p className="mt-8 text-center text-sm text-muted-foreground text-pretty">
           Missing a month? We&apos;re adding every past drawing to this list.{" "}
           <a
-            href="mailto:amit@watchnlearn.org"
+            href="mailto:amit@watchnlearn.com"
             className="text-teal underline underline-offset-2 hover:text-gold"
           >
             Email us

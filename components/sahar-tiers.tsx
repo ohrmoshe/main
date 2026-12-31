@@ -8,9 +8,9 @@ import { SweepstakesDisclosure } from "./sweepstakes-disclosure"
 
 export function SaharTiers() {
   return (
-    <section className="py-16 md:py-20 px-5 lg:px-0 bg-teal text-cream" id="donate">
+    <section className="py-10 md:py-16 px-5 lg:px-0 bg-teal text-cream scroll-mt-16" id="donate">
       <div className="w-full max-w-[1180px] mx-auto">
-        <div className="text-center max-w-[740px] mx-auto mb-10">
+        <div className="text-center max-w-[740px] mx-auto mb-7 md:mb-8">
           <div className="text-[0.76rem] font-extrabold tracking-[0.16em] uppercase text-gold mb-2.5">
             One-Time Donation
           </div>
@@ -29,8 +29,8 @@ export function SaharTiers() {
           ))}
         </div>
 
-        <SweepstakesDisclosure className="mt-10 max-w-[760px] mx-auto" />
-        <p className="text-center text-cream/70 mt-6 text-sm">
+        <SweepstakesDisclosure className="mt-8 max-w-[760px] mx-auto" />
+        <p className="text-center text-cream/70 mt-5 text-sm">
           Kollel Ohr Moshe is a 501(c)(3) organization
         </p>
       </div>
@@ -61,7 +61,7 @@ function Tier({ tier }: { tier: SaharTier }) {
   return (
     <>
       <article
-        className={`relative rounded-[28px] p-6 flex flex-col border min-h-[280px] ${
+        className={`relative rounded-[22px] sm:rounded-[28px] p-5 sm:p-6 flex flex-col border sm:min-h-[260px] ${
           tier.featured ? "bg-cream/[0.14] border-gold" : "bg-cream/[0.08] border-cream/15"
         }`}
       >
@@ -73,8 +73,8 @@ function Tier({ tier }: { tier: SaharTier }) {
         <div className="font-heading text-[1.35rem] text-gold2 leading-tight mt-1">
           {tier.entries} {entryLabel}
         </div>
-        <div className="font-heading text-[3.4rem] leading-none my-3">${price}</div>
-        <p className="text-cream/80 text-[0.94rem] mb-5 text-pretty">
+        <div className="font-heading text-[2.8rem] sm:text-[3.4rem] leading-none my-2.5">${price}</div>
+        <p className="text-cream/80 text-[0.94rem] mb-4 text-pretty">
           One-time donation. {tier.entries} {tier.entries === 1 ? "entry" : "entries"} in this drawing only.
         </p>
         <button

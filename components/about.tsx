@@ -45,7 +45,7 @@ export function About() {
         {/* Stats */}
         <div className="grid grid-cols-2 gap-3 md:gap-4">
           <Stat value="35+" label="Avreichim Learning Daily" />
-          <Stat value="$30K" label="Monthly Stipends" />
+          <Stat value="$40K" label="Monthly Stipends" />
           <Stat value="4" label="Locations Worldwide" />
           <Stat value="100%" label="Dedicated to Torah" />
           <div className="col-span-2 bg-cream2 text-teal border border-teal/10 rounded-[20px] p-4 md:p-6 text-center text-sm">

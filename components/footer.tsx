@@ -46,8 +46,8 @@ export function Footer({ oneTime = false }: { oneTime?: boolean }) {
           <div>
             <h3 className="font-semibold mb-3">Contact</h3>
             <p className="text-cream/80 text-sm leading-relaxed">
-              <a href="mailto:amit@watchnlearn.org" className="hover:text-gold2 transition-colors">
-                amit@watchNlearn.org
+              <a href="mailto:amit@watchnlearn.com" className="hover:text-gold2 transition-colors">
+                amit@watchNlearn.com
               </a>
               <br />
               <a href="tel:+13106924235" className="hover:text-gold2 transition-colors">

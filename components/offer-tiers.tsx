@@ -40,7 +40,7 @@ function OfferTier({ token, tier }: { token: string; tier: WinbackTier }) {
   return (
     <>
       <article
-        className={`relative rounded-[28px] p-6 min-h-[320px] flex flex-col border ${
+        className={`relative rounded-[22px] sm:rounded-[28px] p-5 sm:p-6 sm:min-h-[300px] flex flex-col border ${
           tier.featured ? "bg-cream/[0.14] border-gold" : "bg-cream/[0.08] border-cream/15"
         }`}
       >
@@ -52,7 +52,7 @@ function OfferTier({ token, tier }: { token: string; tier: WinbackTier }) {
           {tier.entries} {tier.entries === 1 ? "Entry" : "Entries"}
         </div>
         <div className="flex items-baseline gap-2 my-2.5">
-          <span className="font-heading text-[3.4rem] leading-none">
+          <span className="font-heading text-[2.8rem] sm:text-[3.4rem] leading-none">
             ${price}
             <small className="font-heading text-base">/mo</small>
           </span>
