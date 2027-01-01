@@ -88,7 +88,7 @@ export function AffiliatesManager({
   }
 
   return (
-    <section className="mt-12">
+    <section>
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="font-heading text-2xl text-cream">Affiliates</h2>
