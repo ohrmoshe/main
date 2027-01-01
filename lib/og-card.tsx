@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { ImageResponse } from 'next/og'
-import { CURRENT_PRIZE, PRIZE_VALUE_LABEL } from '@/lib/prize'
+import { CURRENT_PRIZE, PRIZE_VALUE_LABEL, type Prize } from '@/lib/prize'
 
 export const OG_SIZE = { width: 1200, height: 630 }
 
@@ -29,10 +29,16 @@ async function readFont(fileName: string) {
 type OgCardOptions = {
   eyebrow: string
   tagline: string
+  prize?: Prize | null
+  valueLabel?: string | null
 }
 
-export async function renderOgCard({ eyebrow, tagline }: OgCardOptions) {
-  const prize = CURRENT_PRIZE
+export async function renderOgCard({
+  eyebrow,
+  tagline,
+  prize = CURRENT_PRIZE,
+  valueLabel = PRIZE_VALUE_LABEL,
+}: OgCardOptions) {
   const prizePhoto = prize
     ? await readDataUri(
         ['public', 'images', 'og', `${path.basename(prize.image, path.extname(prize.image))}.jpg`],
@@ -198,9 +204,9 @@ export async function renderOgCard({ eyebrow, tagline }: OgCardOptions) {
               >
                 {prize.shortName}
               </div>
-              {PRIZE_VALUE_LABEL ? (
+              {valueLabel ? (
                 <div style={{ display: 'flex', marginTop: 2, marginBottom: 6, fontSize: 24, color: GOLD_LIGHT }}>
-                  {`${PRIZE_VALUE_LABEL} value`}
+                  {`${valueLabel} value`}
                 </div>
               ) : null}
             </div>
