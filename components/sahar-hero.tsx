@@ -10,6 +10,7 @@ import { TicketCounter } from "./ticket-counter"
 const TRUST_POINTS = ["501(c)(3) nonprofit", "Live Zoom drawing", "Free mail-in entry"]
 
 export function SaharHero({ remaining, cap }: { remaining: number; cap: number }) {
+  const soldOut = remaining <= 0
   const { dateLabel, timeLabel, targetTime } = getDrawingInfo()
 
   return (
@@ -67,17 +68,24 @@ export function SaharHero({ remaining, cap }: { remaining: number; cap: number }
           </p>
 
           <div className="mt-6 grid grid-cols-1 gap-3 max-w-[320px]">
-            <Link
-              href="#donate"
-              className="flex flex-col items-center justify-center gap-0.5 rounded-[20px] px-3 py-3 text-center text-teal2 transition-transform hover:-translate-y-0.5"
-              style={{
-                background: "linear-gradient(135deg, var(--gold), var(--gold2))",
-                boxShadow: "0 12px 30px rgba(200,155,92,0.32)",
-              }}
-            >
-              <span className="text-xs font-extrabold uppercase tracking-[0.1em]">One-Time Entry</span>
-              <span className="font-heading text-2xl leading-tight">From $180</span>
-            </Link>
+            {soldOut ? (
+              <div className="flex flex-col items-center justify-center gap-0.5 rounded-[20px] border border-gold/60 px-3 py-3 text-center text-gold2">
+                <span className="text-xs font-extrabold uppercase tracking-[0.1em]">One-Time Entry</span>
+                <span className="font-heading text-2xl leading-tight">Sold Out</span>
+              </div>
+            ) : (
+              <Link
+                href="#donate"
+                className="flex flex-col items-center justify-center gap-0.5 rounded-[20px] px-3 py-3 text-center text-teal2 transition-transform hover:-translate-y-0.5"
+                style={{
+                  background: "linear-gradient(135deg, var(--gold), var(--gold2))",
+                  boxShadow: "0 12px 30px rgba(200,155,92,0.32)",
+                }}
+              >
+                <span className="text-xs font-extrabold uppercase tracking-[0.1em]">One-Time Entry</span>
+                <span className="font-heading text-2xl leading-tight">From $180</span>
+              </Link>
+            )}
             <TicketCounter remaining={remaining} cap={cap} className="mt-2" />
           </div>
 
@@ -167,16 +175,22 @@ export function SaharHero({ remaining, cap }: { remaining: number; cap: number }
             <CountdownClock targetTime={targetTime} />
           </div>
 
-          <Link
-            href="#donate"
-            className="mt-4 w-full inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold text-teal2 transition-transform hover:-translate-y-0.5"
-            style={{
-              background: "linear-gradient(135deg, var(--gold), var(--gold2))",
-              boxShadow: "0 12px 30px rgba(200,155,92,0.32)",
-            }}
-          >
-            Enter to Win
-          </Link>
+          {soldOut ? (
+            <div className="mt-4 w-full inline-flex items-center justify-center rounded-full border border-gold/60 px-5 py-3 text-sm font-bold text-gold2">
+              All {cap.toLocaleString("en-US")} Entries Sold
+            </div>
+          ) : (
+            <Link
+              href="#donate"
+              className="mt-4 w-full inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold text-teal2 transition-transform hover:-translate-y-0.5"
+              style={{
+                background: "linear-gradient(135deg, var(--gold), var(--gold2))",
+                boxShadow: "0 12px 30px rgba(200,155,92,0.32)",
+              }}
+            >
+              Enter to Win
+            </Link>
+          )}
           <WhatsAppShareButton className="mt-3" />
           <p className="text-cream/70 text-xs text-center mt-2.5">
             No donation necessary.{" "}

@@ -28,7 +28,7 @@ export function SaharTiers({ remaining, cap }: { remaining: number; cap: number 
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-[960px] mx-auto">
           {SAHAR_TIERS.map((tier) => (
-            <Tier key={tier.id} tier={tier} available={tier.entries <= remaining} />
+            <Tier key={tier.id} tier={tier} remaining={remaining} />
           ))}
         </div>
 
@@ -41,7 +41,9 @@ export function SaharTiers({ remaining, cap }: { remaining: number; cap: number 
   )
 }
 
-function Tier({ tier, available }: { tier: SaharTier; available: boolean }) {
+function Tier({ tier, remaining }: { tier: SaharTier; remaining: number }) {
+  const available = tier.entries <= remaining
+  const unavailableLabel = remaining <= 0 ? "Sold Out" : `Only ${remaining.toLocaleString("en-US")} left`
   const [loading, setLoading] = useState(false)
   const [showConsentModal, setShowConsentModal] = useState(false)
   const price = tier.priceInCents / 100
@@ -95,7 +97,7 @@ function Tier({ tier, available }: { tier: SaharTier; available: boolean }) {
             boxShadow: "0 12px 30px rgba(200,155,92,0.32)",
           }}
         >
-          {!available ? "Not enough tickets left" : loading ? "Processing..." : `Donate $${price}`}
+          {!available ? unavailableLabel : loading ? "Processing..." : `Donate $${price}`}
         </button>
       </article>
 
