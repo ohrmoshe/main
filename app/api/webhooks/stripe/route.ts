@@ -80,6 +80,7 @@ export async function POST(request: NextRequest) {
               emailConsent,
               smsConsent,
               referralCode,
+              source: session.metadata?.source === "sahar" ? "sahar" : null,
             })
             .onConflictDoNothing({ target: donations.stripeSubscriptionId })
             .returning({ id: donations.id })

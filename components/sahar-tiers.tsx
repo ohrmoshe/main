@@ -5,8 +5,9 @@ import { createSaharCheckout } from "@/app/actions/stripe"
 import { SAHAR_TIERS, type SaharTier } from "@/lib/products"
 import { ConsentModal } from "./consent-modal"
 import { SweepstakesDisclosure } from "./sweepstakes-disclosure"
+import { TicketCounter } from "./ticket-counter"
 
-export function SaharTiers() {
+export function SaharTiers({ remaining, cap }: { remaining: number; cap: number }) {
   return (
     <section className="py-10 md:py-16 px-5 lg:px-0 bg-teal text-cream scroll-mt-16" id="donate">
       <div className="w-full max-w-[1180px] mx-auto">
@@ -23,9 +24,11 @@ export function SaharTiers() {
           </p>
         </div>
 
+        <TicketCounter remaining={remaining} cap={cap} className="max-w-[320px] mx-auto mb-7 md:mb-8" />
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-[960px] mx-auto">
           {SAHAR_TIERS.map((tier) => (
-            <Tier key={tier.id} tier={tier} />
+            <Tier key={tier.id} tier={tier} available={tier.entries <= remaining} />
           ))}
         </div>
 
@@ -38,7 +41,7 @@ export function SaharTiers() {
   )
 }
 
-function Tier({ tier }: { tier: SaharTier }) {
+function Tier({ tier, available }: { tier: SaharTier; available: boolean }) {
   const [loading, setLoading] = useState(false)
   const [showConsentModal, setShowConsentModal] = useState(false)
   const price = tier.priceInCents / 100
@@ -47,8 +50,13 @@ function Tier({ tier }: { tier: SaharTier }) {
   const handleDonate = async (consent: { email: boolean; sms: boolean }) => {
     setLoading(true)
     try {
-      const { url } = await createSaharCheckout(tier.id, consent)
-      if (url) window.location.href = url
+      const result = await createSaharCheckout(tier.id, consent)
+      if ("error" in result && result.error) {
+        alert(result.error)
+        window.location.reload()
+        return
+      }
+      if (result.url) window.location.href = result.url
     } catch (error) {
       console.error("Checkout error:", error)
       alert("Something went wrong. Please try again.")
@@ -80,14 +88,14 @@ function Tier({ tier }: { tier: SaharTier }) {
         <button
           type="button"
           onClick={() => setShowConsentModal(true)}
-          disabled={loading}
+          disabled={loading || !available}
           className="mt-auto w-full rounded-full px-4 py-3 text-sm font-bold text-teal2 transition-transform hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0"
           style={{
             background: "linear-gradient(135deg, var(--gold), var(--gold2))",
             boxShadow: "0 12px 30px rgba(200,155,92,0.32)",
           }}
         >
-          {loading ? "Processing..." : `Donate $${price}`}
+          {!available ? "Not enough tickets left" : loading ? "Processing..." : `Donate $${price}`}
         </button>
       </article>
 

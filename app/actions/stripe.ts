@@ -1,6 +1,7 @@
 "use server"
 
 import { stripe, SITE_ID } from "@/lib/stripe"
+import { getSaharTicketsRemaining } from "@/lib/sahar-tickets"
 import {
   SUBSCRIPTION_TIERS,
   calculateCustomTier,
@@ -236,6 +237,17 @@ export async function createSaharCheckout(tierId: string, consent?: { email: boo
     const tier = SAHAR_TIERS.find((t) => t.id === tierId)
     if (!tier) {
       throw new Error("Invalid tier")
+    }
+
+    const { remaining } = await getSaharTicketsRemaining()
+    if (tier.entries > remaining) {
+      return {
+        url: null,
+        error:
+          remaining === 0
+            ? "All tickets have been claimed."
+            : `Only ${remaining} ${remaining === 1 ? "ticket is" : "tickets are"} left. Please choose a smaller option.`,
+      }
     }
 
     const headersList = await headers()

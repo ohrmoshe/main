@@ -5,10 +5,11 @@ import { CURRENT_PRIZE, PRIZE_TBD_LABEL, PRIZE_VALUE_LABEL } from "@/lib/prize"
 import { CountdownClock } from "./countdown-clock"
 import { WhatsAppShareButton } from "./whatsapp-share-button"
 import { FREE_ENTRY_HREF } from "./sweepstakes-disclosure"
+import { TicketCounter } from "./ticket-counter"
 
 const TRUST_POINTS = ["501(c)(3) nonprofit", "Live Zoom drawing", "Free mail-in entry"]
 
-export function SaharHero() {
+export function SaharHero({ remaining, cap }: { remaining: number; cap: number }) {
   const { dateLabel, timeLabel, targetTime } = getDrawingInfo()
 
   return (
@@ -77,6 +78,7 @@ export function SaharHero() {
               <span className="text-xs font-extrabold uppercase tracking-[0.1em]">One-Time Entry</span>
               <span className="font-heading text-2xl leading-tight">From $180</span>
             </Link>
+            <TicketCounter remaining={remaining} cap={cap} className="mt-2" />
           </div>
 
           <ul className="hidden md:flex flex-wrap gap-x-5 gap-y-2 mt-6 text-[0.8rem] text-cream/80">
