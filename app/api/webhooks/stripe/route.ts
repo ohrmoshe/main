@@ -6,6 +6,7 @@ import { and, eq } from "drizzle-orm"
 import Stripe from "stripe"
 import { sendDonorConfirmation, sendAdminNotification, sendRenewalConfirmation } from "@/lib/email"
 import { recordTransaction } from "@/lib/transactions"
+import { completeSaharCheckout, releaseSaharCheckout } from "@/lib/sahar-tickets"
 
 export async function POST(request: NextRequest) {
   const body = await request.text()
@@ -30,6 +31,14 @@ export async function POST(request: NextRequest) {
 
   try {
     switch (event.type) {
+      case "checkout.session.expired": {
+        const session = event.data.object as Stripe.Checkout.Session
+        if (session.metadata?.site === SITE_ID && session.metadata?.source === "sahar") {
+          await releaseSaharCheckout(session.id)
+        }
+        break
+      }
+
       case "checkout.session.completed": {
         const session = event.data.object as Stripe.Checkout.Session
 
@@ -84,6 +93,10 @@ export async function POST(request: NextRequest) {
             })
             .onConflictDoNothing({ target: donations.stripeSubscriptionId })
             .returning({ id: donations.id })
+
+          if (session.metadata?.source === "sahar") {
+            await completeSaharCheckout(session.id)
+          }
 
           // A concurrent re-delivery won the race and already inserted this row.
           // Skip the transaction + emails so we don't duplicate them.
