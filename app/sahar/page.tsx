@@ -7,6 +7,7 @@ import { Winners } from "@/components/winners"
 import { About } from "@/components/about"
 import { Footer } from "@/components/footer"
 import { ReferralCapture } from "@/components/referral-capture"
+import { getSaharTicketsRemaining } from "@/lib/sahar-tickets"
 
 const TITLE = "One-Time Donation | Watch & Learn"
 const DESCRIPTION =
@@ -31,14 +32,19 @@ export const metadata: Metadata = {
   },
 }
 
-export default function SaharPage() {
+// The ticket counter must reflect every purchase, so render on each request.
+export const dynamic = "force-dynamic"
+
+export default async function SaharPage() {
+  const tickets = await getSaharTicketsRemaining()
+
   return (
     <main>
       <ReferralCapture />
       <Navbar />
-      <SaharHero />
+      <SaharHero remaining={tickets.remaining} cap={tickets.cap} />
       <HowItWorks oneTime />
-      <SaharTiers />
+      <SaharTiers remaining={tickets.remaining} cap={tickets.cap} />
       <Winners />
       <About />
       <Footer oneTime />

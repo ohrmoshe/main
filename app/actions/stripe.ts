@@ -2,6 +2,12 @@
 
 import { stripe, SITE_ID } from "@/lib/stripe"
 import {
+  SAHAR_CHECKOUT_MINUTES,
+  attachSaharCheckout,
+  releaseSaharReservation,
+  reserveSaharTickets,
+} from "@/lib/sahar-tickets"
+import {
   SUBSCRIPTION_TIERS,
   calculateCustomTier,
   calculateMonthlyCustomTier,
@@ -238,13 +244,29 @@ export async function createSaharCheckout(tierId: string, consent?: { email: boo
       throw new Error("Invalid tier")
     }
 
+    const reservation = await reserveSaharTickets(tier.entries)
+    if (!reservation.ok) {
+      const { remaining } = reservation
+      return {
+        url: null,
+        error:
+          remaining === 0
+            ? "All tickets have been claimed. Tickets held in unfinished checkouts are released after about 45 minutes."
+            : `Only ${remaining} ${remaining === 1 ? "ticket is" : "tickets are"} left. Please choose a smaller option.`,
+      }
+    }
+    const { reservationId } = reservation
+
     const headersList = await headers()
     const origin = headersList.get("origin") || process.env.NEXT_PUBLIC_VERCEL_URL || "http://localhost:3000"
     const referralCode = await getReferralCode()
     const { entries, priceInCents: amountCents } = tier
 
-    const session = await stripe.checkout.sessions.create({
+    let session: Awaited<ReturnType<typeof stripe.checkout.sessions.create>>
+    try {
+    session = await stripe.checkout.sessions.create({
       mode: "payment",
+      expires_at: Math.floor(Date.now() / 1000) + SAHAR_CHECKOUT_MINUTES * 60,
       billing_address_collection: "required",
       phone_number_collection: {
         enabled: true,
@@ -268,6 +290,7 @@ export async function createSaharCheckout(tierId: string, consent?: { email: boo
         amountCents: amountCents.toString(),
         type: "one_time",
         source: "sahar",
+        reservationId: reservationId.toString(),
         emailConsent: consent?.email ? "true" : "false",
         smsConsent: consent?.sms ? "true" : "false",
         referralCode,
@@ -281,6 +304,12 @@ export async function createSaharCheckout(tierId: string, consent?: { email: boo
       success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/sahar`,
     })
+    } catch (error) {
+      await releaseSaharReservation(reservationId)
+      throw error
+    }
+
+    await attachSaharCheckout(reservationId, session.id)
 
     return { url: session.url }
   } catch (error) {

@@ -28,6 +28,20 @@ export const CURRENT_PRIZE: Prize | null = {
   previousValueUsd: 28000,
 }
 
+// The /sahar page runs its own separate drawing with its own prize.
+export const SAHAR_PRIZE: Prize | null = {
+  name: "Rolex Day-Date 40",
+  shortName: "Rolex Day-Date 40",
+  details: "Ref. 228235 · Oyster, 40 mm · Everose gold",
+  description:
+    "Rolex's flagship \"President\" watch, showing the day spelled out in full and the date, cast in 18 ct Everose gold.",
+  highlights: ["Day and date display", "18 ct Everose gold", "40 mm Oyster case"],
+  image: "/images/rolex-day-date-40-228235-everose.avif",
+  imageAlt: "Rolex Day-Date 40 reference 228235 in 18 ct Everose gold",
+  valueUsd: 62200,
+  previousValueUsd: 0,
+}
+
 export const PRIZE_TBD_LABEL = "To Be Determined"
 
 export function formatUsd(amount: number): string {
@@ -35,6 +49,8 @@ export function formatUsd(amount: number): string {
 }
 
 export const PRIZE_VALUE_LABEL: string | null = CURRENT_PRIZE ? formatUsd(CURRENT_PRIZE.valueUsd) : null
+
+export const SAHAR_PRIZE_VALUE_LABEL: string | null = SAHAR_PRIZE ? formatUsd(SAHAR_PRIZE.valueUsd) : null
 
 const increase = CURRENT_PRIZE ? CURRENT_PRIZE.valueUsd - CURRENT_PRIZE.previousValueUsd : 0
 export const PRIZE_INCREASE_LABEL: string | null = increase > 0 ? formatUsd(increase) : null

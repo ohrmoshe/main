@@ -22,6 +22,8 @@ export const donations = pgTable("donations", {
   emailConsent: boolean("email_consent").default(false),
   smsConsent: boolean("sms_consent").default(false),
   referralCode: text("referral_code"),
+  // Landing page the donation came from ("sahar" counts toward the /sahar ticket cap).
+  source: text("source"),
   // Manual monthly donations can run for a fixed number of months. `monthsLimit`
   // is that number (null = no limit), `monthsRecorded` is how many monthly
   // charges have been recorded so far, and `endsAt` is the cutoff of the last

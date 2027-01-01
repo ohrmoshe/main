@@ -1,14 +1,16 @@
 import Image from "next/image"
 import Link from "next/link"
 import { getDrawingInfo } from "@/lib/drawing"
-import { CURRENT_PRIZE, PRIZE_TBD_LABEL, PRIZE_VALUE_LABEL } from "@/lib/prize"
+import { SAHAR_PRIZE, PRIZE_TBD_LABEL, SAHAR_PRIZE_VALUE_LABEL } from "@/lib/prize"
 import { CountdownClock } from "./countdown-clock"
 import { WhatsAppShareButton } from "./whatsapp-share-button"
 import { FREE_ENTRY_HREF } from "./sweepstakes-disclosure"
+import { TicketCounter } from "./ticket-counter"
 
 const TRUST_POINTS = ["501(c)(3) nonprofit", "Live Zoom drawing", "Free mail-in entry"]
 
-export function SaharHero() {
+export function SaharHero({ remaining, cap }: { remaining: number; cap: number }) {
+  const soldOut = remaining <= 0
   const { dateLabel, timeLabel, targetTime } = getDrawingInfo()
 
   return (
@@ -40,7 +42,7 @@ export function SaharHero() {
           <div className="flex items-center gap-3 mb-4">
             <span aria-hidden="true" className="h-px w-8 bg-gold" />
             <p className="text-[0.66rem] md:text-[0.72rem] font-extrabold tracking-[0.18em] uppercase text-gold">
-              Support a Kollel · Win a {PRIZE_VALUE_LABEL ? `${PRIZE_VALUE_LABEL} ` : "Luxury "}Watch
+              Support a Kollel · Win a {SAHAR_PRIZE_VALUE_LABEL ? `${SAHAR_PRIZE_VALUE_LABEL} ` : "Luxury "}Watch
             </p>
           </div>
 
@@ -50,9 +52,9 @@ export function SaharHero() {
           </h1>
 
           <p className="text-[0.98rem] md:text-[1.08rem] leading-relaxed text-cream/85 max-w-[540px] mt-4 text-pretty">
-            {CURRENT_PRIZE ? (
+            {SAHAR_PRIZE ? (
               <>
-                This drawing&apos;s prize is a {PRIZE_VALUE_LABEL} {CURRENT_PRIZE.shortName}, drawn{" "}
+                This drawing&apos;s prize is a {SAHAR_PRIZE_VALUE_LABEL} {SAHAR_PRIZE.shortName}, drawn{" "}
               </>
             ) : (
               <>This drawing&apos;s prize is to be determined, drawn </>
@@ -66,17 +68,25 @@ export function SaharHero() {
           </p>
 
           <div className="mt-6 grid grid-cols-1 gap-3 max-w-[320px]">
-            <Link
-              href="#donate"
-              className="flex flex-col items-center justify-center gap-0.5 rounded-[20px] px-3 py-3 text-center text-teal2 transition-transform hover:-translate-y-0.5"
-              style={{
-                background: "linear-gradient(135deg, var(--gold), var(--gold2))",
-                boxShadow: "0 12px 30px rgba(200,155,92,0.32)",
-              }}
-            >
-              <span className="text-xs font-extrabold uppercase tracking-[0.1em]">One-Time Entry</span>
-              <span className="font-heading text-2xl leading-tight">From $180</span>
-            </Link>
+            {soldOut ? (
+              <div className="flex flex-col items-center justify-center gap-0.5 rounded-[20px] border border-gold/60 px-3 py-3 text-center text-gold2">
+                <span className="text-xs font-extrabold uppercase tracking-[0.1em]">One-Time Entry</span>
+                <span className="font-heading text-2xl leading-tight">Sold Out</span>
+              </div>
+            ) : (
+              <Link
+                href="#donate"
+                className="flex flex-col items-center justify-center gap-0.5 rounded-[20px] px-3 py-3 text-center text-teal2 transition-transform hover:-translate-y-0.5"
+                style={{
+                  background: "linear-gradient(135deg, var(--gold), var(--gold2))",
+                  boxShadow: "0 12px 30px rgba(200,155,92,0.32)",
+                }}
+              >
+                <span className="text-xs font-extrabold uppercase tracking-[0.1em]">One-Time Entry</span>
+                <span className="font-heading text-2xl leading-tight">From $180</span>
+              </Link>
+            )}
+            <TicketCounter remaining={remaining} cap={cap} className="mt-2" />
           </div>
 
           <ul className="hidden md:flex flex-wrap gap-x-5 gap-y-2 mt-6 text-[0.8rem] text-cream/80">
@@ -103,15 +113,15 @@ export function SaharHero() {
 
         {/* Prize card */}
         <aside className="rounded-[26px] border border-gold/60 bg-teal2/70 backdrop-blur-sm p-4 md:p-5 shadow-[0_24px_70px_rgba(0,0,0,0.35)]">
-          {CURRENT_PRIZE ? (
+          {SAHAR_PRIZE ? (
             <>
               <div className="relative rounded-[18px] bg-cream2 overflow-hidden">
                 <div className="absolute top-3 left-3 z-10 text-[0.64rem] font-extrabold tracking-[0.18em] uppercase text-gold">
                   This Drawing&apos;s Prize
                 </div>
                 <Image
-                  src={CURRENT_PRIZE.image}
-                  alt={CURRENT_PRIZE.imageAlt}
+                  src={SAHAR_PRIZE.image}
+                  alt={SAHAR_PRIZE.imageAlt}
                   width={900}
                   height={900}
                   className="mx-auto h-[210px] md:h-[280px] w-auto object-contain"
@@ -121,20 +131,20 @@ export function SaharHero() {
               <div className="flex items-end justify-between gap-4 mt-4">
                 <div className="min-w-0">
                   <h2 className="font-heading text-[1.7rem] md:text-3xl font-light leading-none text-balance">
-                    {CURRENT_PRIZE.name}
+                    {SAHAR_PRIZE.name}
                   </h2>
-                  <p className="text-cream/65 text-[0.7rem] mt-1.5 truncate">{CURRENT_PRIZE.details}</p>
+                  <p className="text-cream/65 text-[0.7rem] mt-1.5 truncate">{SAHAR_PRIZE.details}</p>
                 </div>
                 <div className="text-right shrink-0">
                   <div className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-gold">Value</div>
                   <div className="font-heading text-[2rem] md:text-4xl font-light leading-none text-gold2">
-                    {PRIZE_VALUE_LABEL}
+                    {SAHAR_PRIZE_VALUE_LABEL}
                   </div>
                 </div>
               </div>
 
               <ul className="hidden md:flex flex-wrap gap-1.5 mt-3">
-                {CURRENT_PRIZE.highlights.map((highlight) => (
+                {SAHAR_PRIZE.highlights.map((highlight) => (
                   <li
                     key={highlight}
                     className="rounded-full border border-cream/25 px-2.5 py-0.5 text-[0.7rem] font-semibold text-cream/90"
@@ -165,16 +175,22 @@ export function SaharHero() {
             <CountdownClock targetTime={targetTime} />
           </div>
 
-          <Link
-            href="#donate"
-            className="mt-4 w-full inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold text-teal2 transition-transform hover:-translate-y-0.5"
-            style={{
-              background: "linear-gradient(135deg, var(--gold), var(--gold2))",
-              boxShadow: "0 12px 30px rgba(200,155,92,0.32)",
-            }}
-          >
-            Enter to Win
-          </Link>
+          {soldOut ? (
+            <div className="mt-4 w-full inline-flex items-center justify-center rounded-full border border-gold/60 px-5 py-3 text-sm font-bold text-gold2">
+              All {cap.toLocaleString("en-US")} Entries Sold
+            </div>
+          ) : (
+            <Link
+              href="#donate"
+              className="mt-4 w-full inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold text-teal2 transition-transform hover:-translate-y-0.5"
+              style={{
+                background: "linear-gradient(135deg, var(--gold), var(--gold2))",
+                boxShadow: "0 12px 30px rgba(200,155,92,0.32)",
+              }}
+            >
+              Enter to Win
+            </Link>
+          )}
           <WhatsAppShareButton className="mt-3" />
           <p className="text-cream/70 text-xs text-center mt-2.5">
             No donation necessary.{" "}
