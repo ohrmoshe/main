@@ -5,9 +5,14 @@ import {
   getDonations,
   exportDonationsCSV,
   addManualDonation,
-  updateDonationEntries,
   deleteDonation,
 } from "@/app/actions/admin"
+import {
+  cancelSubscriber,
+  getStripeSubscriptionInfo,
+  type StripeSubscriptionInfo,
+} from "@/app/actions/subscriptions"
+import { SubscriberEditor } from "./subscriber-editor"
 
 type DonationFilter = "all" | "active" | "cancelled" | "one_time" | "completed"
 
@@ -37,6 +42,7 @@ type Donation = {
   bonusEntriesUntil?: Date | string | null
   amountCents: number
   status: string
+  stripeSubscriptionId?: string | null
   monthsLimit?: number | null
   monthsRecorded?: number | null
   endsAt?: Date | string | null
@@ -74,9 +80,12 @@ export function AdminDashboardClient({ initialDonations }: { initialDonations: D
   // Donor list is collapsed by default to keep the dashboard compact.
   const [expanded, setExpanded] = useState(false)
 
-  // Inline entries editing
-  const [editingId, setEditingId] = useState<number | null>(null)
-  const [editValue, setEditValue] = useState("")
+  const [editing, setEditing] = useState<{
+    donation: Donation
+    stripeInfo: StripeSubscriptionInfo | "loading" | "error"
+  } | null>(null)
+  const [cancellingId, setCancellingId] = useState<number | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
 
   // Add donation form fields
   const [form, setForm] = useState(EMPTY_FORM)
@@ -171,24 +180,47 @@ export function AdminDashboardClient({ initialDonations }: { initialDonations: D
     }
   }
 
-  const startEdit = (d: Donation) => {
-    setEditingId(d.id)
-    setEditValue(String(d.entries))
+  const startEdit = async (d: Donation) => {
+    setNotice(null)
+    const needsStripe = d.status === "active" && d.stripeSubscriptionId?.startsWith("sub_")
+    setEditing({ donation: d, stripeInfo: needsStripe ? "loading" : { linked: false } })
+    if (!needsStripe) return
+    try {
+      const info = await getStripeSubscriptionInfo(d.id)
+      setEditing((cur) => (cur?.donation.id === d.id ? { ...cur, stripeInfo: info } : cur))
+    } catch (error) {
+      console.error("Error loading Stripe subscription:", error)
+      setEditing((cur) => (cur?.donation.id === d.id ? { ...cur, stripeInfo: "error" } : cur))
+    }
   }
 
-  const saveEdit = async (id: number) => {
-    const newEntries = Number(editValue)
-    if (isNaN(newEntries) || newEntries < 0) {
-      alert("Please enter a valid number of entries.")
-      return
-    }
+  const handleSaved = async (message?: string) => {
+    setEditing(null)
+    setNotice(message ? `Saved. ${message}` : "Saved.")
+    await refresh()
+  }
+
+  const handleCancelSubscription = async (d: Donation) => {
+    const inStripe = d.stripeSubscriptionId?.startsWith("sub_")
+    const prompt = inStripe
+      ? `Cancel the monthly subscription for "${d.name}" (${d.email})?\n\nThis cancels it in Stripe immediately. They will not be charged again.`
+      : `Mark the monthly donation for "${d.name}" (${d.email}) as cancelled?`
+    if (!confirm(prompt)) return
+    setNotice(null)
+    setCancellingId(d.id)
     try {
-      await updateDonationEntries(id, newEntries)
-      setEditingId(null)
+      const result = await cancelSubscriber(d.id)
+      if (!result.success) {
+        alert(result.error)
+        return
+      }
+      setNotice(`${d.name}'s subscription was cancelled${inStripe ? " in Stripe" : ""}.`)
       await refresh()
     } catch (error) {
-      console.error("Error updating entries:", error)
-      alert("Failed to update entries. Please try again.")
+      console.error("Error cancelling subscription:", error)
+      alert("Failed to cancel. Please try again.")
+    } finally {
+      setCancellingId(null)
     }
   }
 
@@ -364,6 +396,22 @@ export function AdminDashboardClient({ initialDonations }: { initialDonations: D
         </form>
       )}
 
+      {notice && (
+        <p role="status" className="mb-4 border border-gold/40 bg-gold/5 px-4 py-3 text-sm text-cream">
+          {notice}
+        </p>
+      )}
+
+      {editing && (
+        <SubscriberEditor
+          key={editing.donation.id}
+          donation={editing.donation}
+          stripeInfo={editing.stripeInfo}
+          onClose={() => setEditing(null)}
+          onSaved={handleSaved}
+        />
+      )}
+
       {/* Table */}
       <div className="border border-gold/20 overflow-x-auto">
         <table className="w-full text-sm">
@@ -399,51 +447,18 @@ export function AdminDashboardClient({ initialDonations }: { initialDonations: D
                       : "-"}
                   </td>
                   <td className="p-3 text-gold">
-                    {editingId === donation.id ? (
+                    {bonusActive(donation) ? (
                       <span className="flex items-center gap-1">
-                        <input
-                          type="number"
-                          min="0"
-                          value={editValue}
-                          onChange={(e) => setEditValue(e.target.value)}
-                          className="w-16 bg-teal border border-gold/40 text-cream px-2 py-1 text-sm focus:border-gold outline-none"
-                          autoFocus
-                        />
-                        <button
-                          onClick={() => saveEdit(donation.id)}
-                          className="text-[0.55rem] tracking-[0.15em] uppercase bg-gold text-teal px-2 py-1 hover:bg-gold2"
+                        <span>{donation.entries + (donation.bonusEntries || 0)}</span>
+                        <span
+                          className="text-[0.5rem] tracking-[0.1em] uppercase bg-gold/20 text-gold2 px-1 py-0.5 rounded"
+                          title={`Base ${donation.entries} + ${donation.bonusEntries} promo bonus (this drawing only)`}
                         >
-                          Save
-                        </button>
-                        <button
-                          onClick={() => setEditingId(null)}
-                          className="text-[0.55rem] tracking-[0.15em] uppercase text-cream/60 px-1 hover:text-cream"
-                        >
-                          Cancel
-                        </button>
+                          +{donation.bonusEntries} promo
+                        </span>
                       </span>
                     ) : (
-                      <span className="flex items-center gap-2">
-                        {bonusActive(donation) ? (
-                          <span className="flex items-center gap-1">
-                            <span>{donation.entries + (donation.bonusEntries || 0)}</span>
-                            <span
-                              className="text-[0.5rem] tracking-[0.1em] uppercase bg-gold/20 text-gold2 px-1 py-0.5 rounded"
-                              title={`Base ${donation.entries} + ${donation.bonusEntries} promo bonus (this drawing only)`}
-                            >
-                              +{donation.bonusEntries} promo
-                            </span>
-                          </span>
-                        ) : (
-                          <span>{donation.entries}</span>
-                        )}
-                        <button
-                          onClick={() => startEdit(donation)}
-                          className="text-[0.55rem] tracking-[0.15em] uppercase text-gold2/70 border border-gold/30 px-1.5 py-0.5 hover:border-gold hover:text-gold"
-                        >
-                          Edit
-                        </button>
-                      </span>
+                      <span>{donation.entries}</span>
                     )}
                   </td>
                   <td className="p-3 text-cream">${(donation.amountCents / 100).toFixed(2)}</td>
@@ -471,15 +486,37 @@ export function AdminDashboardClient({ initialDonations }: { initialDonations: D
                     {donation.createdAt
                       ? new Date(donation.createdAt).toLocaleDateString()
                       : "-"}
+                    {donation.status === "cancelled" && donation.cancelledAt && (
+                      <div className="mt-1 text-red-400/80 whitespace-nowrap">
+                        Cancelled {new Date(donation.cancelledAt).toLocaleDateString()}
+                      </div>
+                    )}
                   </td>
                   <td className="p-3">
-                    <button
-                      onClick={() => handleDelete(donation)}
-                      disabled={deletingId === donation.id}
-                      className="text-[0.55rem] tracking-[0.15em] uppercase text-red-400/80 border border-red-500/30 px-1.5 py-0.5 hover:border-red-500 hover:text-red-400 disabled:opacity-50"
-                    >
-                      {deletingId === donation.id ? "..." : "Delete"}
-                    </button>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        onClick={() => startEdit(donation)}
+                        className="text-[0.55rem] tracking-[0.15em] uppercase text-gold2 border border-gold/30 px-1.5 py-0.5 hover:border-gold hover:text-gold"
+                      >
+                        Edit
+                      </button>
+                      {donation.status === "active" && (
+                        <button
+                          onClick={() => handleCancelSubscription(donation)}
+                          disabled={cancellingId === donation.id}
+                          className="text-[0.55rem] tracking-[0.15em] uppercase text-red-400 border border-red-500/40 px-1.5 py-0.5 hover:border-red-500 disabled:opacity-50"
+                        >
+                          {cancellingId === donation.id ? "..." : "Cancel sub"}
+                        </button>
+                      )}
+                      <button
+                        onClick={() => handleDelete(donation)}
+                        disabled={deletingId === donation.id}
+                        className="text-[0.55rem] tracking-[0.15em] uppercase text-red-400/80 border border-red-500/30 px-1.5 py-0.5 hover:border-red-500 hover:text-red-400 disabled:opacity-50"
+                      >
+                        {deletingId === donation.id ? "..." : "Delete"}
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))
