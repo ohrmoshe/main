@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { getDrawingInfo } from "@/lib/drawing"
-import { CURRENT_PRIZE, PRIZE_TBD_LABEL, PRIZE_VALUE_LABEL } from "@/lib/prize"
+import { SAHAR_PRIZE, PRIZE_TBD_LABEL, SAHAR_PRIZE_VALUE_LABEL } from "@/lib/prize"
 import { CountdownClock } from "./countdown-clock"
 import { WhatsAppShareButton } from "./whatsapp-share-button"
 import { FREE_ENTRY_HREF } from "./sweepstakes-disclosure"
@@ -41,7 +41,7 @@ export function SaharHero({ remaining, cap }: { remaining: number; cap: number }
           <div className="flex items-center gap-3 mb-4">
             <span aria-hidden="true" className="h-px w-8 bg-gold" />
             <p className="text-[0.66rem] md:text-[0.72rem] font-extrabold tracking-[0.18em] uppercase text-gold">
-              Support a Kollel · Win a {PRIZE_VALUE_LABEL ? `${PRIZE_VALUE_LABEL} ` : "Luxury "}Watch
+              Support a Kollel · Win a {SAHAR_PRIZE_VALUE_LABEL ? `${SAHAR_PRIZE_VALUE_LABEL} ` : "Luxury "}Watch
             </p>
           </div>
 
@@ -51,9 +51,9 @@ export function SaharHero({ remaining, cap }: { remaining: number; cap: number }
           </h1>
 
           <p className="text-[0.98rem] md:text-[1.08rem] leading-relaxed text-cream/85 max-w-[540px] mt-4 text-pretty">
-            {CURRENT_PRIZE ? (
+            {SAHAR_PRIZE ? (
               <>
-                This drawing&apos;s prize is a {PRIZE_VALUE_LABEL} {CURRENT_PRIZE.shortName}, drawn{" "}
+                This drawing&apos;s prize is a {SAHAR_PRIZE_VALUE_LABEL} {SAHAR_PRIZE.shortName}, drawn{" "}
               </>
             ) : (
               <>This drawing&apos;s prize is to be determined, drawn </>
@@ -105,15 +105,15 @@ export function SaharHero({ remaining, cap }: { remaining: number; cap: number }
 
         {/* Prize card */}
         <aside className="rounded-[26px] border border-gold/60 bg-teal2/70 backdrop-blur-sm p-4 md:p-5 shadow-[0_24px_70px_rgba(0,0,0,0.35)]">
-          {CURRENT_PRIZE ? (
+          {SAHAR_PRIZE ? (
             <>
               <div className="relative rounded-[18px] bg-cream2 overflow-hidden">
                 <div className="absolute top-3 left-3 z-10 text-[0.64rem] font-extrabold tracking-[0.18em] uppercase text-gold">
                   This Drawing&apos;s Prize
                 </div>
                 <Image
-                  src={CURRENT_PRIZE.image}
-                  alt={CURRENT_PRIZE.imageAlt}
+                  src={SAHAR_PRIZE.image}
+                  alt={SAHAR_PRIZE.imageAlt}
                   width={900}
                   height={900}
                   className="mx-auto h-[210px] md:h-[280px] w-auto object-contain"
@@ -123,20 +123,20 @@ export function SaharHero({ remaining, cap }: { remaining: number; cap: number }
               <div className="flex items-end justify-between gap-4 mt-4">
                 <div className="min-w-0">
                   <h2 className="font-heading text-[1.7rem] md:text-3xl font-light leading-none text-balance">
-                    {CURRENT_PRIZE.name}
+                    {SAHAR_PRIZE.name}
                   </h2>
-                  <p className="text-cream/65 text-[0.7rem] mt-1.5 truncate">{CURRENT_PRIZE.details}</p>
+                  <p className="text-cream/65 text-[0.7rem] mt-1.5 truncate">{SAHAR_PRIZE.details}</p>
                 </div>
                 <div className="text-right shrink-0">
                   <div className="text-[0.6rem] font-extrabold uppercase tracking-[0.16em] text-gold">Value</div>
                   <div className="font-heading text-[2rem] md:text-4xl font-light leading-none text-gold2">
-                    {PRIZE_VALUE_LABEL}
+                    {SAHAR_PRIZE_VALUE_LABEL}
                   </div>
                 </div>
               </div>
 
               <ul className="hidden md:flex flex-wrap gap-1.5 mt-3">
-                {CURRENT_PRIZE.highlights.map((highlight) => (
+                {SAHAR_PRIZE.highlights.map((highlight) => (
                   <li
                     key={highlight}
                     className="rounded-full border border-cream/25 px-2.5 py-0.5 text-[0.7rem] font-semibold text-cream/90"
