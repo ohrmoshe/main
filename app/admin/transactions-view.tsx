@@ -163,7 +163,7 @@ export function TransactionsView({ initialMonths }: { initialMonths: MonthGroup[
   }
 
   return (
-    <section className="mt-12">
+    <section>
       <div className="flex flex-wrap gap-4 items-center justify-between mb-6">
         <div>
           <h2 className="font-heading text-2xl text-cream">All Charges by Month</h2>
@@ -265,7 +265,7 @@ export function TransactionsView({ initialMonths }: { initialMonths: MonthGroup[
                           return (
                             <tr key={row.id} className="border-b border-gold/10 hover:bg-gold/5">
                               <td className="p-3 text-cream/60 text-xs">
-                                {row.chargedAt ? new Date(row.chargedAt).toLocaleDateString() : "-"}
+                                {row.chargedAt ? new Date(row.chargedAt).toLocaleDateString("en-US", { timeZone: "America/Los_Angeles" }) : "-"}
                               </td>
                               <td className="p-3 text-cream">{row.name}</td>
                               <td className="p-3 text-cream/80">{row.email || "-"}</td>

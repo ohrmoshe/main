@@ -84,7 +84,7 @@ export function NextRaffle({ initialData }: { initialData: RaffleData }) {
   }
 
   return (
-    <section className="mt-12 border border-gold/40 bg-gold/5">
+    <section className="border border-gold/40 bg-gold/5">
       <div className="flex flex-wrap gap-4 items-start justify-between p-6 border-b border-gold/20">
         <div>
           <div className="text-[0.6rem] tracking-[0.3em] uppercase text-gold mb-1">Next Raffle</div>

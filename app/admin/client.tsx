@@ -72,13 +72,35 @@ function bonusActive(d: Donation): boolean {
   return new Date(d.bonusEntriesUntil).getTime() >= Date.now()
 }
 
-export function AdminDashboardClient({ initialDonations }: { initialDonations: Donation[] }) {
-  const [donations, setDonations] = useState<Donation[]>(initialDonations)
-  const [filter, setFilter] = useState<DonationFilter>("all")
+const FILTERS: Record<"subscriptions" | "donations", { value: DonationFilter; label: string }[]> = {
+  subscriptions: [
+    { value: "active", label: "Active" },
+    { value: "cancelled", label: "Cancelled" },
+  ],
+  donations: [
+    { value: "all", label: "All" },
+    { value: "active", label: "Monthly" },
+    { value: "one_time", label: "One-time" },
+    { value: "cancelled", label: "Cancelled" },
+    { value: "completed", label: "Completed" },
+  ],
+}
+
+export function AdminDashboardClient({
+  initialDonations,
+  variant = "donations",
+}: {
+  initialDonations: Donation[]
+  variant?: "subscriptions" | "donations"
+}) {
+  const isSubs = variant === "subscriptions"
+  const [donations, setDonations] = useState<Donation[]>(() =>
+    isSubs ? initialDonations.filter((d) => d.status === "active") : initialDonations,
+  )
+  const [filter, setFilter] = useState<DonationFilter>(isSubs ? "active" : "all")
   const [loading, setLoading] = useState(false)
   const [showAddForm, setShowAddForm] = useState(false)
-  // Donor list is collapsed by default to keep the dashboard compact.
-  const [expanded, setExpanded] = useState(false)
+  const [search, setSearch] = useState("")
 
   const [editing, setEditing] = useState<{
     donation: Donation
@@ -224,68 +246,59 @@ export function AdminDashboardClient({ initialDonations }: { initialDonations: D
     }
   }
 
-  return (
-    <section className="mt-12 border border-gold/20">
-      {/* Collapsible header */}
-      <button
-        onClick={() => setExpanded((s) => !s)}
-        className="w-full flex items-center justify-between gap-4 p-6 text-left hover:bg-gold/5 transition-colors"
-        aria-expanded={expanded}
-      >
-        <div>
-          <div className="text-[0.6rem] tracking-[0.3em] uppercase text-gold mb-1">Donor Records</div>
-          <h2 className="font-heading text-2xl text-cream">All Donations ({donations.length})</h2>
-        </div>
-        <span className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-gold2">
-          {expanded ? "Collapse" : "Open"}
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            className={`transition-transform ${expanded ? "rotate-180" : ""}`}
-            aria-hidden="true"
-          >
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </span>
-      </button>
+  const query = search.trim().toLowerCase()
+  const visible = query
+    ? donations.filter((d) =>
+        [d.name, d.email, d.phone ?? ""].some((v) => v.toLowerCase().includes(query)),
+      )
+    : donations
 
-      {!expanded ? null : (
-        <div className="p-6 border-t border-gold/20">
-      {/* Filter & Export */}
-      <div className="flex flex-wrap gap-4 mb-6 items-center justify-between">
-        <div className="flex flex-wrap gap-2">
-          {(["all", "active", "one_time", "cancelled", "completed"] as const).map((f) => (
+  return (
+    <section className="flex flex-col gap-4">
+      {/* Toolbar */}
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div role="tablist" aria-label="Filter" className="flex flex-wrap border border-gold/30 w-fit">
+          {FILTERS[variant].map((f) => (
             <button
-              key={f}
-              onClick={() => handleFilterChange(f)}
-              className={`px-4 py-2 text-xs tracking-[0.2em] uppercase border transition-all ${
-                filter === f
-                  ? "border-gold bg-gold text-teal"
-                  : "border-gold/30 text-gold2 hover:border-gold"
+              key={f.value}
+              role="tab"
+              aria-selected={filter === f.value}
+              onClick={() => handleFilterChange(f.value)}
+              className={`px-4 py-2 text-xs tracking-[0.15em] uppercase transition-colors ${
+                filter === f.value ? "bg-gold text-teal" : "text-gold2 hover:bg-gold/10"
               }`}
             >
-              {f === "one_time" ? "one-time" : f === "active" ? "monthly" : f}
+              {f.label}
             </button>
           ))}
         </div>
 
-        <div className="flex gap-2">
-          <button
-            onClick={() => setShowAddForm((s) => !s)}
-            className="px-6 py-2 border border-gold bg-gold text-teal text-xs tracking-[0.2em] uppercase transition-all hover:bg-gold2"
-          >
-            {showAddForm ? "Close" : "+ Add Donation"}
-          </button>
+        <div className="flex flex-wrap gap-2">
+          <label className="sr-only" htmlFor={`${variant}-search`}>
+            Search by name, email, or phone
+          </label>
+          <input
+            id={`${variant}-search`}
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search name, email, phone"
+            className="w-full sm:w-64 bg-teal2 border border-gold/30 text-cream placeholder:text-cream/40 px-3 py-2 text-sm focus:border-gold outline-none"
+          />
+          {!isSubs && (
+            <button
+              onClick={() => setShowAddForm((s) => !s)}
+              className="px-4 py-2 border border-gold bg-gold text-teal text-xs tracking-[0.15em] uppercase transition-colors hover:bg-gold2"
+            >
+              {showAddForm ? "Close" : "+ Add donation"}
+            </button>
+          )}
           <button
             onClick={handleExport}
             disabled={loading}
-            className="px-6 py-2 border border-gold bg-transparent text-gold2 text-xs tracking-[0.2em] uppercase transition-all hover:bg-gold hover:text-teal disabled:opacity-50"
+            className="px-4 py-2 border border-gold/50 text-gold2 text-xs tracking-[0.15em] uppercase transition-colors hover:border-gold hover:bg-gold/10 disabled:opacity-50"
           >
-            {loading ? "Exporting..." : "Export CSV"}
+            {loading ? "Loading..." : "Export CSV"}
           </button>
         </div>
       </div>
@@ -412,41 +425,63 @@ export function AdminDashboardClient({ initialDonations }: { initialDonations: D
         />
       )}
 
+      <p className="text-xs text-cream/50">
+        Showing {visible.length} of {donations.length}
+      </p>
+
       {/* Table */}
       <div className="border border-gold/20 overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-gold/20 bg-teal2">
-              <th className="text-left p-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold">Name</th>
-              <th className="text-left p-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold">Email</th>
-              <th className="text-left p-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold">Phone</th>
-              <th className="text-left p-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold">Location</th>
-              <th className="text-left p-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold">Entries</th>
-              <th className="text-left p-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold">Amount</th>
-              <th className="text-left p-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold">Status</th>
-              <th className="text-left p-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold">Date</th>
-              <th className="text-left p-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold">Actions</th>
+              <th className="text-left px-4 py-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold font-normal">
+                {isSubs ? "Subscriber" : "Donor"}
+              </th>
+              {!isSubs && (
+                <th className="text-left px-4 py-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold font-normal">Location</th>
+              )}
+              <th className="text-left px-4 py-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold font-normal">Entries</th>
+              <th className="text-left px-4 py-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold font-normal">
+                {isSubs ? "Per month" : "Amount"}
+              </th>
+              <th className="text-left px-4 py-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold font-normal">Status</th>
+              <th className="text-left px-4 py-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold font-normal">
+                {isSubs ? "Started" : "Date"}
+              </th>
+              <th className="text-right px-4 py-3 text-[0.6rem] tracking-[0.2em] uppercase text-gold font-normal">
+                <span className="sr-only">Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody>
-            {donations.length === 0 ? (
+            {visible.length === 0 ? (
               <tr>
-                <td colSpan={9} className="p-8 text-center text-cream/50">
-                  No donations found
+                <td colSpan={isSubs ? 6 : 7} className="p-10 text-center text-cream/50">
+                  {query
+                    ? "No matches for your search"
+                    : isSubs
+                      ? filter === "active"
+                        ? "No active subscriptions"
+                        : "No cancelled subscriptions"
+                      : "No donations found"}
                 </td>
               </tr>
             ) : (
-              donations.map((donation) => (
-                <tr key={donation.id} className="border-b border-gold/10 hover:bg-gold/5">
-                  <td className="p-3 text-cream">{donation.name}</td>
-                  <td className="p-3 text-cream/80">{donation.email}</td>
-                  <td className="p-3 text-cream/80">{donation.phone || "-"}</td>
-                  <td className="p-3 text-cream/80">
-                    {donation.addressCity && donation.addressState
-                      ? `${donation.addressCity}, ${donation.addressState}`
-                      : "-"}
+              visible.map((donation) => (
+                <tr key={donation.id} className="border-b border-gold/10 last:border-b-0 hover:bg-gold/5 align-top">
+                  <td className="px-4 py-3">
+                    <div className="text-cream">{donation.name}</div>
+                    <div className="text-xs text-cream/60">{donation.email}</div>
+                    {donation.phone && <div className="text-xs text-cream/60">{donation.phone}</div>}
                   </td>
-                  <td className="p-3 text-gold">
+                  {!isSubs && (
+                    <td className="px-4 py-3 text-cream/70">
+                      {donation.addressCity && donation.addressState
+                        ? `${donation.addressCity}, ${donation.addressState}`
+                        : "-"}
+                    </td>
+                  )}
+                  <td className="px-4 py-3 text-gold">
                     {bonusActive(donation) ? (
                       <span className="flex items-center gap-1">
                         <span>{donation.entries + (donation.bonusEntries || 0)}</span>
@@ -461,8 +496,8 @@ export function AdminDashboardClient({ initialDonations }: { initialDonations: D
                       <span>{donation.entries}</span>
                     )}
                   </td>
-                  <td className="p-3 text-cream">${(donation.amountCents / 100).toFixed(2)}</td>
-                  <td className="p-3">
+                  <td className="px-4 py-3 text-cream">${(donation.amountCents / 100).toFixed(2)}</td>
+                  <td className="px-4 py-3">
                     <span
                       className={`px-2 py-1 text-[0.55rem] tracking-[0.15em] uppercase ${
                         donation.status === "active"
@@ -482,21 +517,22 @@ export function AdminDashboardClient({ initialDonations }: { initialDonations: D
                       </div>
                     )}
                   </td>
-                  <td className="p-3 text-cream/60 text-xs">
+                  <td className="px-4 py-3 text-cream/60 text-xs whitespace-nowrap">
                     {donation.createdAt
-                      ? new Date(donation.createdAt).toLocaleDateString()
+                      ? new Date(donation.createdAt).toLocaleDateString("en-US", { timeZone: "America/Los_Angeles" })
                       : "-"}
                     {donation.status === "cancelled" && donation.cancelledAt && (
                       <div className="mt-1 text-red-400/80 whitespace-nowrap">
-                        Cancelled {new Date(donation.cancelledAt).toLocaleDateString()}
+                        Cancelled {new Date(donation.cancelledAt).toLocaleDateString("en-US", { timeZone: "America/Los_Angeles" })}
                       </div>
                     )}
                   </td>
-                  <td className="p-3">
-                    <div className="flex flex-wrap items-center gap-1.5">
+                  <td className="px-4 py-3">
+                    <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => startEdit(donation)}
-                        className="text-[0.55rem] tracking-[0.15em] uppercase text-gold2 border border-gold/30 px-1.5 py-0.5 hover:border-gold hover:text-gold"
+                        aria-label={`Edit ${donation.name}`}
+                        className="text-[0.6rem] tracking-[0.15em] uppercase text-gold2 border border-gold/40 px-2.5 py-1 hover:border-gold hover:text-gold"
                       >
                         Edit
                       </button>
@@ -504,18 +540,22 @@ export function AdminDashboardClient({ initialDonations }: { initialDonations: D
                         <button
                           onClick={() => handleCancelSubscription(donation)}
                           disabled={cancellingId === donation.id}
-                          className="text-[0.55rem] tracking-[0.15em] uppercase text-red-400 border border-red-500/40 px-1.5 py-0.5 hover:border-red-500 disabled:opacity-50"
+                          aria-label={`Cancel subscription for ${donation.name}`}
+                          className="text-[0.6rem] tracking-[0.15em] uppercase text-red-400 border border-red-500/40 px-2.5 py-1 hover:border-red-500 disabled:opacity-50 whitespace-nowrap"
                         >
-                          {cancellingId === donation.id ? "..." : "Cancel sub"}
+                          {cancellingId === donation.id ? "Cancelling..." : "Cancel"}
                         </button>
                       )}
-                      <button
-                        onClick={() => handleDelete(donation)}
-                        disabled={deletingId === donation.id}
-                        className="text-[0.55rem] tracking-[0.15em] uppercase text-red-400/80 border border-red-500/30 px-1.5 py-0.5 hover:border-red-500 hover:text-red-400 disabled:opacity-50"
-                      >
-                        {deletingId === donation.id ? "..." : "Delete"}
-                      </button>
+                      {!isSubs && (
+                        <button
+                          onClick={() => handleDelete(donation)}
+                          disabled={deletingId === donation.id}
+                          aria-label={`Delete ${donation.name}`}
+                          className="text-[0.6rem] tracking-[0.15em] uppercase text-cream/50 px-1 py-1 hover:text-red-400 disabled:opacity-50"
+                        >
+                          {deletingId === donation.id ? "..." : "Delete"}
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -524,8 +564,6 @@ export function AdminDashboardClient({ initialDonations }: { initialDonations: D
           </tbody>
         </table>
       </div>
-        </div>
-      )}
     </section>
   )
 }

@@ -65,7 +65,7 @@ export function WheelRoundsManager({ initialInfo, wheelMax }: { initialInfo: Whe
   }
 
   return (
-    <section className="mb-16">
+    <section>
       <div className="mb-4">
         <h2 className="font-heading text-2xl text-cream">Prize Wheel Rounds</h2>
         <p className="text-cream/60 text-sm mt-1 max-w-2xl">

@@ -10,8 +10,9 @@ export function OfferLinksManager({ initialLinks }: { initialLinks: OfferLinkRow
   const [copiedId, setCopiedId] = useState<number | null>(null)
   const [deletingId, setDeletingId] = useState<number | null>(null)
 
-  const origin = typeof window !== "undefined" ? window.location.origin : ""
-  const linkUrl = (token: string) => `${origin}/offer/${token}`
+  const linkPath = (token: string) => `/offer/${token}`
+  // Resolved at click time so server and client render the same path text.
+  const linkUrl = (token: string) => `${window.location.origin}${linkPath(token)}`
 
   const handleCreate = async () => {
     setCreating(true)
@@ -55,7 +56,7 @@ export function OfferLinksManager({ initialLinks }: { initialLinks: OfferLinkRow
   }
 
   return (
-    <section className="mb-16">
+    <section>
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
         <div>
           <h2 className="font-heading text-2xl text-cream">Win-Back Offer Links</h2>
@@ -108,7 +109,7 @@ export function OfferLinksManager({ initialLinks }: { initialLinks: OfferLinkRow
                 <tr key={link.id} className="border-b border-gold/10 hover:bg-gold/5">
                   <td className="p-3 text-cream">{link.label || "-"}</td>
                   <td className="p-3 text-cream/70 font-mono text-xs max-w-[280px] truncate">
-                    {linkUrl(link.token)}
+                    {linkPath(link.token)}
                   </td>
                   <td className="p-3">
                     {link.redeemed ? (
@@ -122,7 +123,7 @@ export function OfferLinksManager({ initialLinks }: { initialLinks: OfferLinkRow
                     )}
                   </td>
                   <td className="p-3 text-cream/60 text-xs">
-                    {link.createdAt ? new Date(link.createdAt).toLocaleDateString() : "-"}
+                    {link.createdAt ? new Date(link.createdAt).toLocaleDateString("en-US", { timeZone: "America/Los_Angeles" }) : "-"}
                   </td>
                   <td className="p-3">
                     <div className="flex gap-2">

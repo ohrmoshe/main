@@ -258,7 +258,7 @@ export function DrawingWheel({ donations }: { donations: Donation[] }) {
   }
 
   return (
-    <section className="mb-8 border border-gold/30 bg-teal2">
+    <section className="border border-gold/30 bg-teal2">
       <div className="w-full flex items-center justify-between px-6 py-4">
         <button onClick={() => setOpen((o) => !o)} className="flex-1 text-left">
           <span className="font-heading text-2xl text-cream">Live Drawing Wheel</span>
